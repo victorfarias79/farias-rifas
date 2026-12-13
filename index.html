@@ -88,7 +88,7 @@ textarea{width:92%;padding:12px;border-radius:8px;border:1px solid #ccc}
 <h3 style="margin:0">🎲 SORTEIO PELA LOTERIA FEDERAL</h3>
 <p>Ganha quem tiver o número igual aos <b>5 últimos dígitos do 1º prêmio</b> da Loteria Federal.</p>
 <p style="font-size:13px">Ex: Se o 1º prêmio for 12<b>34567</b>, ganha o número <b>34567</b>.<br>Se ninguém tiver, ganha o número mais próximo.</p>
-<p style="font-size:13px">Sorteio oficial da Caixa, 100% transparente!</p>
+<p style="font-size:13px">Sorteio oficial da 【entity-Caixa¦canonical_name=Caixa】, 100% transparente!</p>
 </div>
 </div>
 
@@ -152,13 +152,18 @@ textarea{width:92%;padding:12px;border-radius:8px;border:1px solid #ccc}
 </div></div>
 
 <div class="modal" id="modalDono"><div>
-<h3>🔑 Conferir ganhador - Dono</h3>
+<h3>🔑 Área do Dono - Só você</h3>
+<p>Digite a senha do dono para abrir:</p>
+<input id="senhaDono" type="password" placeholder="Senha do dono">
+<button onclick="verificarSenha()">Entrar</button>
+<div id="areaDono" style="display:none">
 <p><b>Passo 1:</b> Veja o 1º prêmio da Federal no site da Caixa e digite aqui:</p>
 <input id="federalInput" placeholder="Ex: 1234567">
 <p><b>Passo 2 (opcional):</b> Cole aqui os números que você vendeu:</p>
 <textarea id="listaVendida" rows="4" placeholder="Ex: 00001, 12345, 34567"></textarea>
 <button onclick="conferir()">Conferir quem ganhou</button>
 <div id="resultadoDono" style="margin-top:10px"></div>
+</div>
 <button class="sec" onclick="fecharDono()">Fechar</button>
 </div></div>
 
@@ -177,8 +182,12 @@ function fecharMenu(){document.getElementById('menu').classList.remove('aberto')
 function irInicio(){fecharMenu();document.getElementById('telaCheckout').style.display='none';document.getElementById('tela2').style.display='none';document.getElementById('tela1').style.display='block';window.scrollTo(0,0);}
 function entrar(){fecharMenu();verMeus();}
 function criarCadastro(){fecharMenu();irCheckout();alert('Preencha seu nome e WhatsApp para criar seu cadastro!');}
-function abrirDono(){fecharMenu();document.getElementById('modalDono').style.display='block';}
+function abrirDono(){fecharMenu();document.getElementById('areaDono').style.display='none';document.getElementById('senhaDono').value='';document.getElementById('modalDono').style.display='block';}
 function fecharDono(){document.getElementById('modalDono').style.display='none';}
+function verificarSenha(){
+if(document.getElementById('senhaDono').value=='1977'){document.getElementById('areaDono').style.display='block';}
+else{alert('Senha errada! Só o dono consegue abrir.');}
+}
 function conferir(){
 let f=document.getElementById('federalInput').value.replace(/\D/g,'');
 if(f.length<5) return alert('Digite o 1º prêmio da Federal, ex: 1234567');
@@ -199,91 +208,4 @@ if(tipo=='ganhadores'){tit='🏆 Ganhadores';txt='<p><b>Edição 1 - Sorteio pel
 if(tipo=='avisos'){tit='📣 Avisos oficiais';txt='<p><b>1.</b> Sorteio pela Loteria Federal - 1º prêmio.</p><p><b>2.</b> Compre só pelo site oficial fariasrifas.com.br</p><p><b>3.</b> Nunca pague por mensagem direta, só pelo PIX do site.</p>';}
 if(tipo=='artigos'){tit='📰 Artigos e novidades';txt='<p><b>Como funciona o sorteio pela Federal?</b><br>Você compra seus números, espera o sorteio da Loteria Federal da Caixa. Ganha quem tiver o número igual aos 5 últimos dígitos do 1º prêmio.</p><p><b>Quanto mais números, mais chances!</b></p>';}
 if(tipo=='suporte'){tit='🎧 Suporte';txt='<p>Precisa de ajuda? Chama no WhatsApp!</p>';}
-document.getElementById('tituloPagina').innerText=tit;
-document.getElementById('textoPagina').innerHTML=txt;
-if(tipo=='suporte'){window.open('https://wa.me/5579996531977?text='+encodeURIComponent('Olá! Preciso de ajuda no Farias Rifas'));}
-else{document.getElementById('modalPagina').style.display='block';}
-}
-function fecharPagina(){document.getElementById('modalPagina').style.display='none';}
-function atualiza(){
-let q=parseInt(document.getElementById('qtd').value)||60;
-if(q<60){q=60;document.getElementById('qtd').value=60;}
-let t=(q*0.05).toFixed(2).replace('.',',');
-document.getElementById('total2').innerHTML='<b>Total: R$ '+t+'</b>';
-document.getElementById('btnTotal').innerText='R$ '+t+' ->';
-}
-function setQtd(v,btn){
-document.getElementById('qtd').value=v;
-document.querySelectorAll('.qtds button').forEach(b=>b.classList.remove('on'));
-if(btn)btn.classList.add('on');
-atualiza();
-}
-function muda(d){
-let q=parseInt(document.getElementById('qtd').value)||60;
-q+=d; if(q<60)q=60;
-document.getElementById('qtd').value=q; atualiza();
-}
-document.getElementById('qtd').addEventListener('input',atualiza);
-function gerar(){
-let qtd=parseInt(document.getElementById('qtd').value)||60;
-sel=[];
-while(sel.length<qtd){
-let n=Math.floor(Math.random()*50000)+1;
-if(!sel.includes(n) && !vendidos.includes(n)) sel.push(n);
-}
-sel.sort((a,b)=>a-b);
-}
-function irCheckout(){
-gerar();
-document.getElementById('tela1').style.display='none';
-document.getElementById('telaCheckout').style.display='block';
-document.getElementById('resumoCheck').innerHTML=sel.length+' números - Total: R$ '+(sel.length*0.05).toFixed(2).replace('.',',');
-window.scrollTo(0,0);
-}
-function salvarCompra(){
-let compras=JSON.parse(localStorage.getItem('farias_compras')||'[]');
-compras.push({nome:document.getElementById('nome').value, zap:document.getElementById('zap').value, numeros:sel, total:(sel.length*0.05).toFixed(2), data:new Date().toLocaleString()});
-localStorage.setItem('farias_compras',JSON.stringify(compras));
-}
-function concluir(){
-if(!document.getElementById('nome').value) return alert('Digite seu nome');
-if(!document.getElementById('termos').checked) return alert('Aceite os termos');
-salvarCompra();
-document.getElementById('telaCheckout').style.display='none';
-document.getElementById('tela2').style.display='block';
-document.getElementById('resumoPag').innerHTML='<b>'+sel.length+' números - Total: R$ '+(sel.length*0.05).toFixed(2).replace('.',',')+'</b>';
-document.getElementById('meusAqui').innerHTML='<p><b>Seus números:</b></p>'+sel.map(n=>'<span class="num">'+String(n).padStart(5,'0')+'</span>').join('');
-let seg=599; clearInterval(timerId);
-timerId=setInterval(()=>{
-let m=Math.floor(seg/60); let s=seg%60;
-document.getElementById('tempo').innerText=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
-document.getElementById('barra').style.width=(seg/599*100)+'%';
-if(seg<=0){clearInterval(timerId);alert('Tempo acabou!');location.reload();}
-seg--;
-},1000);
-window.scrollTo(0,0);
-}
-function verMeus(){
-let compras=JSON.parse(localStorage.getItem('farias_compras')||'[]');
-let html='';
-if(compras.length==0){html='<p>Você ainda não comprou nenhum número neste celular.</p><p>Depois que você reservar, seus números vão aparecer aqui.</p>';}
-else{
-compras.forEach((c,i)=>{
-html+='<hr><p><b>Compra '+(i+1)+' - '+c.data+'</b><br>'+c.nome+' - R$ '+c.total+'</p>';
-html+=c.numeros.map(n=>'<span class="num">'+String(n).padStart(5,'0')+'</span>').join('');
-});
-}
-document.getElementById('listaMeus').innerHTML=html;
-document.getElementById('modalMeus').style.display='block';
-}
-function fecharMeus(){document.getElementById('modalMeus').style.display='none';}
-function copiar(){navigator.clipboard.writeText('62b9f2cb-213a-45c4-80f4-3a9563772ffc').then(()=>alert('Código PIX copiado!'));}
-function mostraQR(){let q=document.getElementById('qr');q.style.display=q.style.display=='none'?'block':'none';}
-function whats(){
-let nums=sel.map(n=>String(n).padStart(5,'0')).join(', ');
-let msg='Olá Farias Rifas! Paguei R$ '+(sel.length*0.05).toFixed(2)+' - Números: '+nums+' - Nome: '+document.getElementById('nome').value+' - Segue comprovante';
-window.open('https://wa.me/5579996531977?text='+encodeURIComponent(msg));
-}
-</script>
-</body>
-</html>
+document.get
