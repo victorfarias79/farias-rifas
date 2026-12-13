@@ -8,11 +8,11 @@
 body{background:#f2f2f2;color:#000;font-family:Arial;margin:0;padding:0;text-align:center}
 .topo{background:#0a2a5e;display:flex;justify-content:space-between;align-items:center;padding:12px 15px;color:#fff}
 .topo img{width:120px}
-.topo span{font-size:13px;color:#ffe600;font-weight:bold}
-.banner{background:#7a0000;border-radius:20px;max-width:520px;margin:12px auto;padding:12px;color:#fff;position:relative}
+.topo span{font-size:13px;color:#ffe600;font-weight:bold;cursor:pointer}
+.banner{background:#ffcc00;border-radius:20px;max-width:520px;margin:12px auto;padding:12px;color:#000;position:relative}
 .banner img{width:100%;border-radius:12px}
-.pills{display:flex;justify-content:space-between;margin-top:10px}
-.pills span{background:#fff;color:#000;padding:10px 14px;border-radius:25px;font-weight:bold;font-size:14px}
+.pills{display:flex;justify-content:space-between;margin-top:10px;gap:8px}
+.pills span{background:#fff;color:#000;padding:10px 14px;border-radius:25px;font-weight:bold;font-size:14px;flex:1}
 .pills span.verde{background:#00a651;color:#fff}
 .card{background:#fff;border-radius:20px;max-width:520px;margin:12px auto;padding:20px;text-align:left}
 .qtds{display:flex;gap:8px}
@@ -30,7 +30,10 @@ button.sec{background:#eee;color:#000}
 .barra{background:#ddd;border-radius:10px;height:12px;overflow:hidden}
 .barra div{background:#00a651;height:12px;width:100%}
 .tag{position:absolute;top:18px;left:18px;background:rgba(0,0,0,0.7);color:#fff;padding:8px 14px;border-radius:20px;font-weight:bold}
-.tag2{position:absolute;top:18px;right:18px;background:#ffcc00;color:#000;padding:8px 12px;border-radius:20px;font-weight:bold;font-size:13px}
+.tag2{position:absolute;top:18px;right:18px;background:#000;color:#ffe600;padding:8px 12px;border-radius:20px;font-weight:bold;font-size:13px}
+.modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);display:none;z-index:99;padding:20px}
+.modal div{background:#fff;border-radius:15px;padding:20px;max-width:400px;margin:40px auto;text-align:left;max-height:80vh;overflow:auto}
+.num{ display:inline-block;background:#ffcc00;padding:5px 8px;border-radius:8px;margin:3px;font-weight:bold;font-size:13px}
 </style>
 </head>
 <body>
@@ -38,7 +41,7 @@ button.sec{background:#eee;color:#000}
 <div class="topo">
 <span>☰</span>
 <img src="farias_rifas_logo_cutout.png">
-<span>🛒 Meus números</span>
+<span onclick="verMeus()">🛒 Meus números</span>
 </div>
 
 <div class="banner">
@@ -64,6 +67,7 @@ button.sec{background:#eee;color:#000}
 <p style="text-align:center;font-size:13px"><b>Compra mínima: 60 números - R$ 3,00</b></p>
 <button onclick="irCheckout()">Participar <span id="btnTotal">R$ 5,00 -></span></button>
 <p style="text-align:center;font-size:12px;color:#555">Compra 100% segura</p>
+<button class="sec" onclick="verMeus()">Ver meus números comprados</button>
 </div>
 
 <div class="card" id="telaCheckout" style="display:none">
@@ -88,8 +92,16 @@ button.sec{background:#eee;color:#000}
 <p><b>2</b> Abra o app do seu banco e escolha PIX.</p>
 <p><b>3</b> Selecione PIX copia e cola, cole o código e confirme.</p>
 <p id="resumoPag" style="text-align:center"></p>
+<div id="meusAqui"></div>
 <button onclick="whats()">JÁ PAGUEI - MANDAR COMPROVANTE</button>
+<button class="sec" onclick="verMeus()">Ver meus números</button>
 </div>
+
+<div class="modal" id="modalMeus"><div>
+<h3>🎟️ Meus números</h3>
+<div id="listaMeus"></div>
+<button onclick="fecharMeus()">Fechar</button>
+</div></div>
 
 <script>
 let sel=[];
@@ -136,13 +148,20 @@ document.getElementById('telaCheckout').style.display='block';
 document.getElementById('resumoCheck').innerHTML=sel.length+' números - Total: R$ '+(sel.length*0.05).toFixed(2).replace('.',',');
 window.scrollTo(0,0);
 }
+function salvarCompra(){
+let compras=JSON.parse(localStorage.getItem('farias_compras')||'[]');
+compras.push({nome:document.getElementById('nome').value, zap:document.getElementById('zap').value, numeros:sel, total:(sel.length*0.05).toFixed(2), data:new Date().toLocaleString()});
+localStorage.setItem('farias_compras',JSON.stringify(compras));
+}
 function concluir(){
 if(!document.getElementById('nome').value) return alert('Digite seu nome');
 if(!document.getElementById('termos').checked) return alert('Aceite os termos');
+salvarCompra();
 document.getElementById('telaCheckout').style.display='none';
 document.getElementById('tela2').style.display='block';
-let nums=sel.map(n=>String(n).padStart(5,'0')).join(', ');
-document.getElementById('resumoPag').innerHTML='<b>'+sel.length+' números - Total: R$ '+(sel.length*0.05).toFixed(2).replace('.',',')+'</b><br>'+nums;
+let nums=sel.map(n=>'<span class="num">'+String(n).padStart(5,'0')+'</span>').join('');
+document.getElementById('resumoPag').innerHTML='<b>'+sel.length+' números - Total: R$ '+(sel.length*0.05).toFixed(2).replace('.',',')+'</b>';
+document.getElementById('meusAqui').innerHTML='<p><b>Seus números:</b></p>'+nums;
 let seg=599; clearInterval(timerId);
 timerId=setInterval(()=>{
 let m=Math.floor(seg/60); let s=seg%60;
@@ -153,6 +172,20 @@ seg--;
 },1000);
 window.scrollTo(0,0);
 }
+function verMeus(){
+let compras=JSON.parse(localStorage.getItem('farias_compras')||'[]');
+let html='';
+if(compras.length==0){html='<p>Você ainda não comprou nenhum número neste celular.</p><p>Depois que você reservar, seus números vão aparecer aqui.</p>';}
+else{
+compras.forEach((c,i)=>{
+html+='<hr><p><b>Compra '+(i+1)+' - '+c.data+'</b><br>'+c.nome+' - R$ '+c.total+'</p>';
+html+=c.numeros.map(n=>'<span class="num">'+String(n).padStart(5,'0')+'</span>').join('');
+});
+}
+document.getElementById('listaMeus').innerHTML=html;
+document.getElementById('modalMeus').style.display='block';
+}
+function fecharMeus(){document.getElementById('modalMeus').style.display='none';}
 function copiar(){navigator.clipboard.writeText('62b9f2cb-213a-45c4-80f4-3a9563772ffc').then(()=>alert('Código PIX copiado!'));}
 function mostraQR(){let q=document.getElementById('qr');q.style.display=q.style.display=='none'?'block':'none';}
 function whats(){
