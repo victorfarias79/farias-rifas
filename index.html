@@ -51,6 +51,9 @@ textarea{width:92%;padding:12px;border-radius:8px;border:1px solid #ccc;-webkit-
 .opcao.destaque{border-color:#00a651;background:#f0fff5}
 .copiaManual{background:#fff;border:2px dashed #0a2a5e;border-radius:12px;padding:12px;word-break:break-all;-webkit-user-select:text;user-select:text;font-size:13px;margin-top:10px}
 .qrGrande{background:#f0fff5;border:2px solid #00a651;border-radius:15px;padding:15px;text-align:center;margin:12px 0}
+.badge{display:inline-block;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin:4px 0}
+.badge-reserva{background:#ffcc00;color:#000}
+.badge-compra{background:#00a651;color:#fff}
 </style>
 </head>
 <body>
@@ -59,7 +62,7 @@ textarea{width:92%;padding:12px;border-radius:8px;border:1px solid #ccc;-webkit-
 <div style="text-align:right"><span onclick="fecharMenu()" style="font-size:22px;cursor:pointer">X</span></div>
 <center><img src="farias_rifas_logo_cutout.png" width="130"></center>
 <div class="box">
-<b>Entre para acompanhar seus titulos</b><br><small>Consulte reservas, titulos e premios em um so lugar.</small>
+<b>Entre para acompanhar seus titulos</b><br><small>Consulte reservas, compras, titulos e premios em um so lugar.</small>
 <div class="botoes"><button class="branco" onclick="entrar()">Entrar</button><button class="trans" onclick="criarCadastro()">Criar cadastro</button></div>
 </div>
 <div class="tit">PRINCIPAL</div>
@@ -113,7 +116,7 @@ textarea{width:92%;padding:12px;border-radius:8px;border:1px solid #ccc;-webkit-
 <p style="text-align:center;font-size:13px"><b>Compra minima: 60 numeros - R$ 3,00</b></p>
 <button onclick="irCheckout()">Participar <span id="btnTotal">R$ 5,00 -></span></button>
 <p style="text-align:center;font-size:12px;color:#555">Reserva 100% segura</p>
-<button class="sec" onclick="verMeus()">Ver minhas reservas</button>
+<button class="sec" onclick="verMeus()">Ver minhas reservas e compras</button>
 </div>
 
 <div class="card" id="telaCheckout" style="display:none">
@@ -132,6 +135,7 @@ textarea{width:92%;padding:12px;border-radius:8px;border:1px solid #ccc;-webkit-
 <p class="timer">Voce tem <span id="tempo">09:59</span> para pagar</p>
 <div class="barra"><div id="barra"></div></div>
 <p style="text-align:center;font-size:22px"><b>Valor a pagar: <span id="valorPagar" style="color:#00a651">R$ 0,00</span></b></p>
+<p style="text-align:center"><span class="badge badge-reserva" id="statusAtual">RESERVA - Aguardando pagamento</span></p>
 
 <div class="qrGrande">
 <h3 style="margin:0;color:#00a651">JEITO CERTO - VALOR VEM SOZINHO</h3>
@@ -160,14 +164,15 @@ textarea{width:92%;padding:12px;border-radius:8px;border:1px solid #ccc;-webkit-
 <p id="resumoPag" style="text-align:center"></p>
 <div id="meusAqui"></div>
 <button onclick="whats()">JA PAGUEI - MANDAR COMPROVANTE</button>
-<button class="sec" onclick="verMeus()">Ver minhas reservas</button>
+<button class="sec" onclick="verMeus()">Ver minhas reservas e compras</button>
 </div>
 
 <div class="modal" id="modalMeus"><div>
-<h3>Meus titulos - Minhas Reservas</h3>
+<h3>Meus titulos</h3>
+<p style="font-size:13px"><span class="badge badge-reserva">RESERVA</span> = So reservou, ainda nao pagou<br><span class="badge badge-compra">COMPRA</span> = Ja pagou e mandou comprovante</p>
 <p>Digite o numero do WhatsApp que voce usou na reserva:</p>
 <input id="buscaZap" placeholder="Ex: 79 99653-1977">
-<button onclick="buscarMeus()">Ver minhas reservas</button>
+<button onclick="buscarMeus()">Ver minhas reservas e compras</button>
 <div id="listaMeus" style="margin-top:10px"></div>
 <button class="sec" onclick="fecharMeus()">Fechar</button>
 </div></div>
@@ -312,7 +317,7 @@ window.scrollTo(0,0);
 }
 function salvarCompra(){
 let compras=JSON.parse(localStorage.getItem('farias_compras')||'[]');
-compras.push({nome:document.getElementById('nome').value, zap:soNumeros(document.getElementById('zap').value), numeros:sel, total:(sel.length*0.05).toFixed(2), data:new Date().toLocaleString()});
+compras.push({nome:document.getElementById('nome').value, zap:soNumeros(document.getElementById('zap').value), numeros:sel, total:(sel.length*0.05).toFixed(2), data:new Date().toLocaleString(), status:'reserva'});
 localStorage.setItem('farias_compras',JSON.stringify(compras));
 }
 function concluir(){
@@ -348,18 +353,32 @@ function buscarMeus(){
 let busca=soNumeros(document.getElementById('buscaZap').value);
 if(busca.length<10) return alert('Digite seu WhatsApp completo, ex: 79 99653-1977');
 let compras=JSON.parse(localStorage.getItem('farias_compras')||'[]');
-let minhas=compras.filter(c=>soNumeros(c.zap).slice(-11)==busca.slice(-11) || soNumeros(c.zap)==busca);
+let minhas=compras.map((c,i)=>{c.idx=i; return c;}).filter(c=>soNumeros(c.zap).slice(-11)==busca.slice(-11) || soNumeros(c.zap)==busca);
 let html='';
 if(minhas.length==0){
-html='<p style="color:red"><b>Nenhuma reserva encontrada para esse numero.</b></p><p>Verifique se voce digitou o mesmo numero que usou na reserva.</p>';
+html='<p style="color:red"><b>Nenhuma reserva ou compra encontrada para esse numero.</b></p><p>Verifique se voce digitou o mesmo numero que usou na reserva.</p>';
 }else{
-html='<p style="color:green"><b>Achei '+minhas.length+' reserva(s) para esse numero!</b></p>';
+let qReserva=minhas.filter(c=>(c.status||'reserva')=='reserva').length;
+let qCompra=minhas.filter(c=>c.status=='compra').length;
+html='<p><b>'+minhas.length+' no total: '+qReserva+' reserva(s) + '+qCompra+' compra(s)</b></p>';
 minhas.forEach((c,i)=>{
-html+='<hr><p><b>Reserva '+(i+1)+' - '+c.data+'</b><br>'+c.nome+' - R$ '+c.total+' - Aguardando pagamento / comprovante</p>';
+let st=c.status||'reserva';
+if(st=='compra'){
+html+='<hr><p><span class="badge badge-compra">COMPRA - PAGO</span><br><b>Compra '+(i+1)+' - '+c.data+'</b><br>'+c.nome+' - R$ '+c.total+'<br><small>Ja mandou comprovante no WhatsApp, aguardando confirmacao do dono.</small></p>';
+}else{
+html+='<hr><p><span class="badge badge-reserva">RESERVA - Aguardando pagamento</span><br><b>Reserva '+(i+1)+' - '+c.data+'</b><br>'+c.nome+' - R$ '+c.total+'</p><button onclick="marcarPago('+c.idx+')">Ja paguei essa reserva</button>';
+}
 html+=c.numeros.map(n=>'<span class="num">'+String(n).padStart(5,'0')+'</span>').join('');
 });
 }
 document.getElementById('listaMeus').innerHTML=html;
+}
+function marcarPago(idx){
+let compras=JSON.parse(localStorage.getItem('farias_compras')||'[]');
+if(compras[idx]){compras[idx].status='compra'; localStorage.setItem('farias_compras',JSON.stringify(compras));}
+let el=document.getElementById('statusAtual'); if(el){el.className='badge badge-compra'; el.innerText='COMPRA - Pago';}
+buscarMeus();
+alert('Pronto! Agora essa virou COMPRA. Manda o comprovante no WhatsApp.');
 }
 function fecharMeus(){document.getElementById('modalMeus').style.display='none';}
 function copiarTexto(texto,msg){
@@ -385,6 +404,9 @@ setTimeout(function(){try{document.body.removeChild(ta);}catch(e){}},500);
 function copiarChave(){copiarTexto('62b9f2cb-213a-45c4-80f4-3a9563772ffc','Chave copiada! Cola em Transferir / PIX e digita o valor.');}
 function copiarCopiaCola(){copiarTexto(pixAtual,'PIX com valor copiado! Agora vai em PIX - Pagar - PIX Copia e Cola e cola la. NAO cola em Transferir!');}
 function whats(){
+let compras=JSON.parse(localStorage.getItem('farias_compras')||'[]');
+if(compras.length>0){compras[compras.length-1].status='compra'; localStorage.setItem('farias_compras',JSON.stringify(compras));}
+let el=document.getElementById('statusAtual'); if(el){el.className='badge badge-compra'; el.innerText='COMPRA - Pago';}
 let nums=sel.map(n=>String(n).padStart(5,'0')).join(', ');
 let msg='Ola Farias Rifas! Paguei R$ '+(sel.length*0.05).toFixed(2)+' - Numeros: '+nums+' - Nome: '+document.getElementById('nome').value+' - Segue comprovante';
 window.open('https://wa.me/5579996531977?text='+encodeURIComponent(msg));
