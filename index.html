@@ -5,83 +5,62 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Farias Rifas</title>
 <style>
-body{background:#000;color:#fff;font-family:Arial;text-align:center;margin:0;padding:15px}
-.card{background:#111;border:2px solid #00c853;border-radius:15px;max-width:500px;margin:15px auto;padding:20px}
-.prize{color:#00ff6a;font-size:24px;font-weight:bold}
-.numbox{background:#222;border:1px solid #00c853;border-radius:10px;padding:12px;margin:10px 0;min-height:40px}
-input{width:90%;padding:12px;margin:6px;border-radius:8px;border:1px solid #333}
-button{background:#00c853;color:#000;font-weight:bold;border:none;padding:14px;border-radius:10px;width:95%;font-size:16px;margin-top:8px}
-button.sec{background:#fff}
-.pag{background:#fff;color:#000;border-radius:15px;max-width:500px;margin:15px auto;padding:20px;text-align:left}
+body{background:#f2f2f2;color:#000;font-family:Arial;margin:0;padding:0;text-align:center}
+.topo{background:#0a2a4a;padding:15px}
+.banner{background:#111;color:#fff;border-radius:20px;max-width:520px;margin:15px auto;padding:15px}
+.prize{color:#00ff6a;font-size:26px;font-weight:bold}
+.card{background:#fff;border-radius:20px;max-width:520px;margin:15px auto;padding:20px;text-align:left}
+.qtds{display:flex;gap:8px}
+.qtds button{flex:1;background:#eee;color:#000;border:1px solid #ccc}
+.qtds button.on{background:#0a2a4a;color:#fff}
+.step{display:flex;gap:10px;align-items:center;margin:12px 0}
+.step button{width:50px;background:#eee;color:#000;font-size:22px}
+.step input{text-align:center;font-size:20px;font-weight:bold}
+input{width:92%;padding:12px;margin:6px;border-radius:8px;border:1px solid #ccc}
+button{background:#00a651;color:#fff;font-weight:bold;border:none;padding:15px;border-radius:12px;width:100%;font-size:17px;margin-top:8px}
+button.sec{background:#eee;color:#000}
 .pixbox{background:#eee;border-radius:8px;padding:10px;word-break:break-all;font-size:13px}
-.timer{font-size:28px;font-weight:bold;text-align:center}
+.timer{font-size:26px;font-weight:bold;text-align:center}
 .barra{background:#ddd;border-radius:10px;height:12px;overflow:hidden}
-.barra div{background:#00c853;height:12px;width:100%}
+.barra div{background:#00a651;height:12px;width:100%}
 </style>
 </head>
 <body>
-<center><img src="farias_rifas_logo_cutout.png" width="300"></center>
+<div class="topo"><center><img src="farias_rifas_logo_cutout.png" width="260"></center></div>
 
-<div class="card" id="tela1">
+<div class="banner">
 <div class="prize">R$ 1.000,00 em sua conta no PIX</div>
 <p>Apenas 0,05 centavinhos por numero</p>
-<p><b>Compra minima: 60 numeros - R$ 3,00</b></p>
-<h3>Quantos numeros voce quer?</h3>
-<input id="qtd" type="number" min="60" max="1000" value="60">
-<button class="sec" onclick="gerar()">GERAR MEUS NUMEROS AUTOMATICO</button>
-<div class="numbox" id="meus"><b>Seus numeros:</b> Nenhum ainda</div>
-<p id="total"><b>Total: R$ 0,00</b></p>
+<p>Compra minima: 60 numeros - R$ 3,00</p>
+</div>
+
+<div class="card" id="tela1">
+<h3>Quantos numeros?</h3>
+<div class="qtds">
+<button onclick="setQtd(60,this)">+60</button>
+<button onclick="setQtd(100,this)">+100</button>
+<button onclick="setQtd(200,this)">+200</button>
+</div>
+<div class="step">
+<button onclick="muda(-10)">-</button>
+<input id="qtd" type="number" min="60" value="60">
+<button onclick="muda(10)">+</button>
+</div>
+<p id="total2" style="text-align:center"><b>Total: R$ 3,00</b></p>
+<button onclick="irCheckout()">Participar <span id="btnTotal">R$ 3,00 -></span></button>
+<p style="text-align:center;font-size:12px;color:#555">Compra 100% segura</p>
+</div>
+
+<div class="card" id="telaCheckout" style="display:none">
+<h2>Checkout</h2>
+<p>VOCE ESTA ADQUIRINDO - <b>R$ 1.000,00 em sua conta no PIX</b></p>
+<p id="resumoCheck"></p>
 <input id="nome" placeholder="Seu nome completo">
 <input id="zap" placeholder="Seu WhatsApp">
-<button onclick="concluir()">CONCLUIR RESERVA</button>
+<p style="font-size:13px"><input type="checkbox" id="termos" checked style="width:auto"> Ao realizar este pagamento declaro que li e concordo com os termos.</p>
+<button onclick="concluir()">Concluir reserva -></button>
 </div>
 
-<div class="pag" id="tela2" style="display:none">
+<div class="card" id="tela2" style="display:none">
 <p style="text-align:center"><b>! Aguardando pagamento! Finalize</b></p>
-<p class="timer">Voce tem <span id="tempo">09:59</span> para pagar</p>
-<div class="barra"><div id="barra"></div></div>
-<p><b>1</b> Copie e cole no app do banco para pagar.</p>
-<div class="pixbox" id="chave">62b9f2cb-213a-45c4-80f4-3a9563772ffc</div>
-<button onclick="copiar()">Copiar codigo PIX</button>
-<button class="sec" onclick="mostraQR()">Exibir QR Code</button>
-<center><div id="qr" style="display:none"><img src="IMG_4002.jpeg" width="220"></div></center>
-<p><b>2</b> Abra o app do seu banco e escolha a opcao PIX.</p>
-<p><b>3</b> Selecione PIX copia e cola, cole o codigo e confirme.</p>
-<p id="resumoPag" style="text-align:center"></p>
-<p style="text-align:center;font-size:13px">Apos pagar, mande o comprovante no WhatsApp para confirmar seus numeros.</p>
-<button onclick="whats()">JA PAGUEI - MANDAR COMPROVANTE</button>
-</div>
-
-<script>
-let sel=[];
-let vendidos=[3,7,15,22,31,45,50,67,80,90,99,100];
-let timerId=null;
-function gerar(){
-let qtd=parseInt(document.getElementById('qtd').value)||60;
-if(qtd<60){alert('Compra minima: 60 numeros');document.getElementById('qtd').value=60;qtd=60;}
-if(qtd>1000)qtd=1000;
-sel=[];
-while(sel.length<qtd){
-let n=Math.floor(Math.random()*50000)+1;
-if(!sel.includes(n) && !vendidos.includes(n)) sel.push(n);
-}
-sel.sort((a,b)=>a-b);
-let texto=sel.map(n=>String(n).padStart(5,'0')).join(', ');
-document.getElementById('meus').innerHTML='<b>Seus numeros:</b> '+texto;
-document.getElementById('total').innerHTML='<b>Total: R$ '+(sel.length*0.05).toFixed(2).replace('.',',')+'</b>';
-}
-function concluir(){
-if(!sel.length) return alert('Aperta primeiro em GERAR MEUS NUMEROS AUTOMATICO');
-if(sel.length<60) return alert('Compra minima: 60 numeros');
-if(!document.getElementById('nome').value) return alert('Digite seu nome');
-document.getElementById('tela1').style.display='none';
-document.getElementById('tela2').style.display='block';
-let nums=sel.map(n=>String(n).padStart(5,'0')).join(', ');
-document.getElementById('resumoPag').innerHTML='<b>'+sel.length+' numeros - Total: R$ '+(sel.length*0.05).toFixed(2).replace('.',',')+'</b><br>'+nums;
-let seg=599;
-clearInterval(timerId);
-timerId=setInterval(()=>{
-let m=Math.floor(seg/60); let s=seg%60;
-document.getElementById('tempo').innerText=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
-document.getElementById('barra').style.width=(seg/599*100)+'%';
-if(seg<=0){clearInterval(timerId);alert('Tempo acabou
+<p class="timer">Voce tem <span id="
