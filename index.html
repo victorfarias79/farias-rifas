@@ -25,6 +25,7 @@ body{background:#f2f2f2;color:#000;font-family:Arial;margin:0;padding:0;text-ali
 input{width:92%;padding:12px;margin:6px;border-radius:8px;border:1px solid #ccc}
 button{background:#00a651;color:#fff;font-weight:bold;border:none;padding:15px;border-radius:12px;width:100%;font-size:17px;margin-top:8px}
 button.sec{background:#eee;color:#000}
+button.azul{background:#0a2a5e}
 .timer{font-size:26px;font-weight:bold;text-align:center}
 .barra{background:#ddd;border-radius:10px;height:12px;overflow:hidden}
 .barra div{background:#00a651;height:12px;width:100%}
@@ -44,7 +45,11 @@ button.sec{background:#eee;color:#000}
 .menu .tit{font-size:12px;opacity:0.6;margin:15px 0 5px}
 .federal{background:#0a2a5e;color:#fff;border-radius:15px;padding:15px;text-align:center}
 .federal b{color:#ffe600}
-textarea{width:92%;padding:12px;border-radius:8px;border:1px solid #ccc}
+textarea{width:92%;padding:12px;border-radius:8px;border:1px solid #ccc;-webkit-user-select:text;user-select:text;font-size:16px}
+.aviso{background:#fff3cd;border:1px solid #ffcc00;border-radius:12px;padding:12px;font-size:13px}
+.opcao{border:2px solid #eee;border-radius:15px;padding:15px;margin:12px 0}
+.opcao.destaque{border-color:#00a651;background:#f0fff5}
+.copiaManual{background:#fff;border:2px dashed #0a2a5e;border-radius:12px;padding:12px;word-break:break-all;-webkit-user-select:text;user-select:text;font-size:13px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -87,7 +92,6 @@ textarea{width:92%;padding:12px;border-radius:8px;border:1px solid #ccc}
 <h3 style="margin:0">🎲 SORTEIO PELA LOTERIA FEDERAL</h3>
 <p>Ganha quem tiver o número igual aos <b>5 últimos dígitos do 1º prêmio</b> da Loteria Federal.</p>
 <p style="font-size:13px">Ex: Se o 1º prêmio for 12<b>34567</b>, ganha o número <b>34567</b>.<br>Se ninguém tiver, ganha o número mais próximo.</p>
-<p style="font-size:13px">Sorteio oficial da 【entity-Caixa¦canonical_name=Caixa】, 100% transparente!</p>
 </div>
 </div>
 
@@ -126,15 +130,26 @@ textarea{width:92%;padding:12px;border-radius:8px;border:1px solid #ccc}
 <p class="timer">Você tem <span id="tempo">09:59</span> para pagar</p>
 <div class="barra"><div id="barra"></div></div>
 <p><b>Valor a pagar: <span id="valorPagar" style="color:#00a651;font-size:18px">R$ 0,00</span></b></p>
-<p><b>1 - Copie o PIX abaixo, o valor já vem certo:</b></p>
-<textarea id="chavePix" readonly rows="4" onclick="this.select()" style="background:#eee;font-size:12px;text-align:center"></textarea>
-<button onclick="copiar()">Copiar código PIX</button>
-<p style="font-size:12px;text-align:center">Ao colar no banco vai aparecer sozinho:<br><b>Para: FARIAS RIFAS - Valor: já preenchido</b></p>
-<button class="sec" onclick="mostraQR()">Exibir QR Code com valor</button>
-<center><div id="qr" style="display:none"><img id="qrImg" src="" width="220"><p style="font-size:12px">Escaneie, o valor já vem certo!</p></div></center>
-<p><b>2</b> Abra o app do seu banco e escolha PIX Copia e Cola.</p>
-<p><b>3</b> Cole o código e confirme. Não precisa digitar valor!</p>
-<p>Chave: 62b9f2cb-213a-45c4-80f4-3a9563772ffc<br>Nome: Farias - 【entity-Nubank¦canonical_name=Nubank】</p>
+
+<div class="aviso">⚠️ <b>NO IPHONE:</b><br>Se o botão não copiar, <b>aperta e segura o dedo</b> em cima do código abaixo, clica em <b>Selecionar Tudo > Copiar</b>. Funciona 100%!</div>
+
+<div class="opcao destaque">
+<h3 style="margin:0">OPÇÃO 1 - Mais fácil ✅</h3>
+<p style="font-size:13px">Copia a chave, cola em <b>Transferir / PIX</b> e digita o valor.</p>
+<div class="copiaManual" id="chaveTexto">62b9f2cb-213a-45c4-80f4-3a9563772ffc</div>
+<button onclick="copiarChave()">Copiar CHAVE PIX</button>
+<p style="font-size:12px;text-align:center">Depois digite o valor: <b><span class="valorTxt">R$ 0,00</span></b><br>Nome: Farias - 【entity-Nubank¦canonical_name=Nubank】</p>
+</div>
+
+<div class="opcao">
+<h3 style="margin:0">OPÇÃO 2 - Valor já vem certo ⚡</h3>
+<p style="font-size:13px">Copia o código e cola em <b>PIX > Pagar > PIX Copia e Cola</b>.<br>Não cola em "Para quem transferir"!</p>
+<textarea id="chavePix" readonly rows="3" onclick="this.focus();this.select()"></textarea>
+<button class="azul" onclick="copiarCopiaCola()">Copiar PIX COM VALOR</button>
+<button class="sec" onclick="mostraQR()">Exibir QR Code - Sem precisar copiar!</button>
+<center><div id="qr" style="display:none"><img id="qrImg" src="" width="220"><p style="font-size:12px">Abre o app do banco e escaneia, o valor já vem certo! Não precisa copiar nada!</p></div></center>
+</div>
+
 <p id="resumoPag" style="text-align:center"></p>
 <div id="meusAqui"></div>
 <button onclick="whats()">JÁ PAGUEI - MANDAR COMPROVANTE</button>
@@ -143,7 +158,7 @@ textarea{width:92%;padding:12px;border-radius:8px;border:1px solid #ccc}
 
 <div class="modal" id="modalMeus"><div>
 <h3>🎟️ Meus títulos</h3>
-<p>Digite o número do 【entity-WhatsApp¦canonical_name=WhatsApp】 que você usou na compra:</p>
+<p>Digite o número do WhatsApp que você usou na compra:</p>
 <input id="buscaZap" placeholder="Ex: 79 99653-1977">
 <button onclick="buscarMeus()">Ver meus títulos</button>
 <div id="listaMeus" style="margin-top:10px"></div>
@@ -162,7 +177,7 @@ textarea{width:92%;padding:12px;border-radius:8px;border:1px solid #ccc}
 <input id="senhaDono" type="password" placeholder="Senha do dono">
 <button onclick="verificarSenha()">Entrar</button>
 <div id="areaDono" style="display:none">
-<p><b>Passo 1:</b> Veja o 1º prêmio da Federal no site da Caixa e digite aqui:</p>
+<p><b>Passo 1:</b> Veja o 1º prêmio da Federal no site da 【entity-Caixa¦canonical_name=Caixa】 e digite aqui:</p>
 <input id="federalInput" placeholder="Ex: 1234567">
 <p><b>Passo 2 (opcional):</b> Cole aqui os números que você vendeu:</p>
 <textarea id="listaVendida" rows="4" placeholder="Ex: 00001, 12345, 34567"></textarea>
@@ -243,9 +258,9 @@ document.getElementById('resultadoDono').innerHTML=html;
 function abrirPagina(tipo){
 fecharMenu();
 let tit='',txt='';
-if(tipo=='ganhadores'){tit='🏆 Ganhadores';txt='<p><b>Edição 1 - Sorteio pela Loteria Federal</b><br>O ganhador será o número igual aos 5 últimos dígitos do 1º prêmio da Federal. Será divulgado aqui após o sorteio oficial da Caixa.</p>';}
+if(tipo=='ganhadores'){tit='🏆 Ganhadores';txt='<p><b>Edição 1 - Sorteio pela Loteria Federal</b><br>O ganhador será o número igual aos 5 últimos dígitos do 1º prêmio da Federal. Será divulgado aqui após o sorteio oficial da 【entity-Caixa¦canonical_name=Caixa】.</p>';}
 if(tipo=='avisos'){tit='📣 Avisos oficiais';txt='<p><b>1.</b> Sorteio pela Loteria Federal - 1º prêmio.</p><p><b>2.</b> Compre só pelo site oficial fariasrifas.com.br</p><p><b>3.</b> Nunca pague por mensagem direta, só pelo PIX do site.</p>';}
-if(tipo=='artigos'){tit='📰 Artigos e novidades';txt='<p><b>Como funciona o sorteio pela Federal?</b><br>Você compra seus números, espera o sorteio da Loteria Federal da Caixa. Ganha quem tiver o número igual aos 5 últimos dígitos do 1º prêmio.</p><p><b>Quanto mais números, mais chances!</b></p>';}
+if(tipo=='artigos'){tit='📰 Artigos e novidades';txt='<p><b>Como funciona o sorteio pela Federal?</b><br>Você compra seus números, espera o sorteio da Loteria Federal da 【entity-Caixa¦canonical_name=Caixa】. Ganha quem tiver o número igual aos 5 últimos dígitos do 1º prêmio.</p><p><b>Quanto mais números, mais chances!</b></p>';}
 if(tipo=='suporte'){tit='🎧 Suporte';txt='<p>Precisa de ajuda? Chama no WhatsApp!</p>';}
 document.getElementById('tituloPagina').innerText=tit;
 document.getElementById('textoPagina').innerHTML=txt;
@@ -303,6 +318,7 @@ pixAtual=gerarPix(total);
 document.getElementById('telaCheckout').style.display='none';
 document.getElementById('tela2').style.display='block';
 document.getElementById('valorPagar').innerText='R$ '+total.toFixed(2).replace('.',',');
+document.querySelectorAll('.valorTxt').forEach(e=>e.innerText='R$ '+total.toFixed(2).replace('.',','));
 document.getElementById('chavePix').value=pixAtual;
 document.getElementById('qrImg').src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(pixAtual);
 document.getElementById('resumoPag').innerHTML='<b>'+sel.length+' números - Total: R$ '+total.toFixed(2).replace('.',',')+'</b>';
@@ -328,7 +344,7 @@ let compras=JSON.parse(localStorage.getItem('farias_compras')||'[]');
 let minhas=compras.filter(c=>soNumeros(c.zap).slice(-11)==busca.slice(-11) || soNumeros(c.zap)==busca);
 let html='';
 if(minhas.length==0){
-html='<p style="color:red"><b>Nenhum título encontrado para esse número.</b></p><p>Verifique se você digitou o mesmo número que usou na compra.<br>Ex: Se comprou com 79 99653-1977, digite igual.</p>';
+html='<p style="color:red"><b>Nenhum título encontrado para esse número.</b></p><p>Verifique se você digitou o mesmo número que usou na compra.</p>';
 }else{
 html='<p style="color:green"><b>✅ Achei '+minhas.length+' compra(s) para esse número!</b></p>';
 minhas.forEach((c,i)=>{
@@ -339,19 +355,28 @@ html+=c.numeros.map(n=>'<span class="num">'+String(n).padStart(5,'0')+'</span>')
 document.getElementById('listaMeus').innerHTML=html;
 }
 function fecharMeus(){document.getElementById('modalMeus').style.display='none';}
-function copiar(){
-var campo=document.getElementById('chavePix');
-if(campo){campo.select();campo.setSelectionRange(0,9999);}
-var ta=document.createElement('textarea');
-ta.value=pixAtual;
-ta.style.position='fixed';ta.style.opacity='0';
-document.body.appendChild(ta);
-ta.select();
-try{document.execCommand('copy');alert('PIX copiado! O valor já vem certo, só colar e confirmar.');}
-catch(e){alert('Aperta e segura no código e clica em Copiar.');}
-document.body.removeChild(ta);
-if(navigator.clipboard){navigator.clipboard.writeText(pixAtual).catch(function(){});}
+function copiarTexto(texto,msg){
+if(navigator.clipboard && window.isSecureContext){
+navigator.clipboard.writeText(texto).then(function(){alert(msg);},function(){copiarManual(texto,msg);});
+}else{
+copiarManual(texto,msg);
 }
+}
+function copiarManual(texto,msg){
+var ta=document.createElement('textarea');
+ta.value=texto;
+ta.style.position='fixed';ta.style.top='0';ta.style.left='0';ta.style.width='100%';ta.style.height='120px';ta.style.fontSize='16px';ta.style.zIndex='9999';ta.style.background='#fff';
+document.body.appendChild(ta);
+ta.focus();ta.select();ta.setSelectionRange(0,99999);
+try{
+var ok=document.execCommand('copy');
+if(ok){alert(msg);}
+else{alert('Não copiou sozinho! Aperta e segura o dedo em cima do código e clica em Copiar.');}
+}catch(e){alert('Aperta e segura o dedo em cima do código e clica em Selecionar Tudo > Copiar');}
+setTimeout(function(){try{document.body.removeChild(ta);}catch(e){}},500);
+}
+function copiarChave(){copiarTexto('62b9f2cb-213a-45c4-80f4-3a9563772ffc','Chave copiada! Cola em Transferir / PIX e digita o valor.');}
+function copiarCopiaCola(){copiarTexto(pixAtual,'PIX com valor copiado! Agora vai em PIX > Pagar > PIX Copia e Cola e cola lá. NÃO cola em Transferir!');}
 function mostraQR(){let q=document.getElementById('qr');q.style.display=q.style.display=='none'?'block':'none';}
 function whats(){
 let nums=sel.map(n=>String(n).padStart(5,'0')).join(', ');
