@@ -15,4 +15,47 @@ button.sec{background:#fff}
 </style>
 </head>
 <body>
-<center><img src="f
+<center><img src="farias_rifas_logo_cutout.png" width="300"></center>
+<div class="card">
+<div class="prize">PREMIO: PIX DE R$ 1.000</div>
+<p>Apenas R$ 0,05 por numero</p>
+<p>50.000 numeros - 00001 ate 50000</p>
+<h3>Quantos numeros voce quer?</h3>
+<input id="qtd" type="number" min="1" max="100" value="10" placeholder="Ex: 10">
+<button class="sec" onclick="gerar()">GERAR MEUS NUMEROS AUTOMATICO</button>
+<div class="numbox" id="meus"><b>Seus numeros:</b> Nenhum ainda</div>
+<p id="total"><b>Total: R$ 0,00</b></p>
+<input id="nome" placeholder="Seu nome completo">
+<input id="zap" placeholder="Seu WhatsApp">
+<button onclick="reservar()">RESERVAR MEUS NUMEROS</button>
+</div>
+<center><img src="IMG_4002.jpeg" width="220"></center>
+<center><p>Pague com QR ou copie a chave PIX:</p></center>
+<center><p>62b9f2cb-213a-45c4-80f4-3a9563772ffc</p></center>
+<center><p>Nome: Farias - Nubank</p></center>
+<script>
+let sel=[];
+let vendidos=[3,7,15,22,31,45,50,67,80,90,99,100];
+function gerar(){
+let qtd=parseInt(document.getElementById('qtd').value)||10;
+if(qtd<1)qtd=1; if(qtd>100)qtd=100;
+sel=[];
+while(sel.length<qtd){
+let n=Math.floor(Math.random()*50000)+1;
+if(!sel.includes(n) && !vendidos.includes(n)) sel.push(n);
+}
+sel.sort((a,b)=>a-b);
+let texto=sel.map(n=>String(n).padStart(5,'0')).join(', ');
+document.getElementById('meus').innerHTML='<b>Seus numeros:</b> '+texto;
+document.getElementById('total').innerHTML='<b>Total: R$ '+(sel.length*0.05).toFixed(2).replace('.',',')+'</b>';
+}
+function reservar(){
+if(!sel.length) return alert('Aperta primeiro em GERAR MEUS NUMEROS AUTOMATICO');
+if(!document.getElementById('nome').value) return alert('Digite seu nome');
+let nums=sel.map(n=>String(n).padStart(5,'0')).join(', ');
+let msg='Ola Farias Rifas! Quero reservar os numeros: '+nums+' - Nome: '+document.getElementById('nome').value+' - Total: R$ '+(sel.length*0.05).toFixed(2)+' - Vou pagar via PIX';
+window.open('https://wa.me/5579996531977?text='+encodeURIComponent(msg));
+}
+</script>
+</body>
+</html>
