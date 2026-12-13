@@ -1,1 +1,59 @@
-
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farias Rifas</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#0a0a0a;color:#fff}
+header{text-align:center;padding:25px 15px;background:#00c853}
+header h1{margin:0;font-size:32px}
+.card{max-width:900px;margin:20px auto;background:#1a1a1a;border-radius:16px;padding:20px}
+.prize{font-size:26px;font-weight:bold;text-align:center;color:#00e676}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin-top:15px}
+.num{background:#2a2a2a;color:#fff;padding:10px 0;border-radius:8px;cursor:pointer;font-weight:bold}
+.num.sel{background:#00e676;color:#000}
+.num.sold{background:#333;color:#666}
+input{width:100%;padding:12px;border-radius:10px;border:none;margin:8px 0}
+button{width:100%;padding:15px;border:none;border-radius:12px;background:#00e676;font-size:18px;font-weight:bold}
+</style>
+</head>
+<body>
+<header><h1>FARIAS RIFAS</h1><p>Compre seu numero e boa sorte!</p></header>
+<div class="card">
+<div class="prize">PREMIO: PIX DE R$ 1.000</div>
+<p style="text-align:center">Apenas R$ 10,00 por numero</p>
+<h3>Escolha seus numeros:</h3>
+<div class="grid" id="grid"></div>
+<p id="resumo"><b>Selecionados:</b> Nenhum</p>
+<p id="total"><b>Total: R$ 0,00</b></p>
+<input id="nome" placeholder="Seu nome completo">
+<input id="zap" placeholder="Seu WhatsApp">
+<button onclick="reservar()">RESERVAR MEUS NUMEROS</button>
+</div>
+<script>
+const grid=document.getElementById('grid');
+let sel=[];
+let vendidos=[3,7,15,22,31,45,50,67,80,90,99,100];
+for(let i=1;i<=100;i++){
+ let b=document.createElement('button');
+ b.className='num'; b.innerText=String(i).padStart(3,'0');
+ if(vendidos.includes(i)){b.classList.add('sold'); b.disabled=true;}
+ b.onclick=()=>{
+   if(b.classList.contains('sel')){b.classList.remove('sel'); sel=sel.filter(n=>n!==i);}
+   else{b.classList.add('sel'); sel.push(i);}
+   document.getElementById('resumo').innerHTML='<b>Selecionados:</b> '+(sel.length?sel.map(n=>String(n).padStart(3,'0')).join(', '):'Nenhum');
+   document.getElementById('total').innerHTML='<b>Total: R$ '+(sel.length*10).toFixed(2).replace('.',',')+'</b>';
+ };
+ grid.appendChild(b);
+}
+function reservar(){
+ if(!sel.length) return alert('Escolha pelo menos 1 numero!');
+ if(!document.getElementById('nome').value) return alert('Digite seu nome!');
+ let msg='Ola Farias Rifas! Quero reservar os numeros '+sel.join(', ')+' - Total R$ '+(sel.length*10)+',00 - Nome: '+document.getElementById('nome').value;
+ window.open('https://wa.me/5579999999999?text='+encodeURIComponent(msg),'_blank');
+}
+</script>
+</body>
+</html>
