@@ -6,7 +6,8 @@
 <title>Farias Rifas</title>
 <style>
 body{background:#f2f2f2;color:#000;font-family:Arial;margin:0;padding:0;text-align:center}
-.topo{background:#0a2a4a;padding:15px}
+.topo{background:#0a2a4a;padding:0;margin:0}
+.topo img{width:100%;max-width:100%;display:block;margin:0}
 .banner{background:#111;color:#fff;border-radius:20px;max-width:520px;margin:15px auto;padding:15px}
 .prize{color:#00ff6a;font-size:26px;font-weight:bold}
 .card{background:#fff;border-radius:20px;max-width:520px;margin:15px auto;padding:20px;text-align:left}
@@ -26,7 +27,7 @@ button.sec{background:#eee;color:#000}
 </style>
 </head>
 <body>
-<div class="topo"><center><img src="589AF830-4047-4B2D-85A5-FAF37CB14435.png" width="260"></center></div>
+<div class="topo"><img src="589AF830-4047-4B2D-85A5-FAF37CB14435.png"></div>
 
 <div class="banner">
 <div class="prize">R$ 1.000,00 em sua conta no PIX</div>
@@ -63,4 +64,83 @@ button.sec{background:#eee;color:#000}
 
 <div class="card" id="tela2" style="display:none">
 <p style="text-align:center"><b>! Aguardando pagamento! Finalize</b></p>
-<p class="timer">Voce tem <span id="
+<p class="timer">Voce tem <span id="tempo">09:59</span> para pagar</p>
+<div class="barra"><div id="barra"></div></div>
+<p><b>1</b> Copie e cole no app do banco para pagar.</p>
+<div class="pixbox">62b9f2cb-213a-45c4-80f4-3a9563772ffc</div>
+<button onclick="copiar()">Copiar codigo PIX</button>
+<button class="sec" onclick="mostraQR()">Exibir QR Code</button>
+<center><div id="qr" style="display:none"><img src="IMG_4002.jpeg" width="220"></div></center>
+<p><b>2</b> Abra o app do seu banco e escolha PIX.</p>
+<p><b>3</b> Selecione PIX copia e cola, cole o codigo e confirme.</p>
+<p id="resumoPag" style="text-align:center"></p>
+<button onclick="whats()">JA PAGUEI - MANDAR COMPROVANTE</button>
+</div>
+
+<script>
+let sel=[];
+let vendidos=[3,7,15,22,31,45,50,67,80,90,99,100];
+let timerId=null;
+function atualiza(){
+let q=parseInt(document.getElementById('qtd').value)||60;
+if(q<60){q=60;document.getElementById('qtd').value=60;}
+let t=(q*0.05).toFixed(2).replace('.',',');
+document.getElementById('total2').innerHTML='<b>Total: R$ '+t+'</b>';
+document.getElementById('btnTotal').innerText='R$ '+t+' ->';
+}
+function setQtd(v,btn){
+document.getElementById('qtd').value=v;
+document.querySelectorAll('.qtds button').forEach(b=>b.classList.remove('on'));
+if(btn)btn.classList.add('on');
+atualiza();
+}
+function muda(d){
+let q=parseInt(document.getElementById('qtd').value)||60;
+q+=d; if(q<60)q=60;
+document.getElementById('qtd').value=q; atualiza();
+}
+document.getElementById('qtd').addEventListener('input',atualiza);
+function gerar(){
+let qtd=parseInt(document.getElementById('qtd').value)||60;
+sel=[];
+while(sel.length<qtd){
+let n=Math.floor(Math.random()*50000)+1;
+if(!sel.includes(n) && !vendidos.includes(n)) sel.push(n);
+}
+sel.sort((a,b)=>a-b);
+}
+function irCheckout(){
+gerar();
+document.getElementById('tela1').style.display='none';
+document.getElementById('telaCheckout').style.display='block';
+let q=sel.length;
+document.getElementById('resumoCheck').innerHTML=q+' numeros - Total: R$ '+(q*0.05).toFixed(2).replace('.',',');
+window.scrollTo(0,0);
+}
+function concluir(){
+if(!document.getElementById('nome').value) return alert('Digite seu nome');
+if(!document.getElementById('termos').checked) return alert('Aceite os termos');
+document.getElementById('telaCheckout').style.display='none';
+document.getElementById('tela2').style.display='block';
+let nums=sel.map(n=>String(n).padStart(5,'0')).join(', ');
+document.getElementById('resumoPag').innerHTML='<b>'+sel.length+' numeros - Total: R$ '+(sel.length*0.05).toFixed(2).replace('.',',')+'</b><br>'+nums;
+let seg=599; clearInterval(timerId);
+timerId=setInterval(()=>{
+let m=Math.floor(seg/60); let s=seg%60;
+document.getElementById('tempo').innerText=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+document.getElementById('barra').style.width=(seg/599*100)+'%';
+if(seg<=0){clearInterval(timerId);alert('Tempo acabou!');location.reload();}
+seg--;
+},1000);
+window.scrollTo(0,0);
+}
+function copiar(){navigator.clipboard.writeText('62b9f2cb-213a-45c4-80f4-3a9563772ffc').then(()=>alert('Codigo PIX copiado!'));}
+function mostraQR(){let q=document.getElementById('qr');q.style.display=q.style.display=='none'?'block':'none';}
+function whats(){
+let nums=sel.map(n=>String(n).padStart(5,'0')).join(', ');
+let msg='Ola Farias Rifas! Paguei R$ '+(sel.length*0.05).toFixed(2)+' - Numeros: '+nums+' - Nome: '+document.getElementById('nome').value+' - Segue comprovante';
+window.open('https://wa.me/5579996531977?text='+encodeURIComponent(msg));
+}
+</script>
+</body>
+</html>
