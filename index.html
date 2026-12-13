@@ -43,6 +43,8 @@ button.sec{background:#eee;color:#000}
 .menu .botoes button.trans{background:transparent;border:1px solid #fff;color:#fff}
 .menu a{display:block;background:rgba(255,255,255,0.07);color:#fff;text-decoration:none;padding:13px;border-radius:12px;margin:7px 0;font-size:16px}
 .menu .tit{font-size:12px;opacity:0.6;margin:15px 0 5px}
+.federal{background:#0a2a5e;color:#fff;border-radius:15px;padding:15px;text-align:center}
+.federal b{color:#ffe600}
 </style>
 </head>
 <body>
@@ -72,10 +74,19 @@ button.sec{background:#eee;color:#000}
 </div>
 
 <div class="banner">
-<span class="tag">Edição 1</span>
+<span class="tag">Edição 1 - LOTERIA FEDERAL</span>
 <span class="tag2">⏱ Sorteio em <span id="sorteio">10:41:47</span></span>
 <img src="589AF830-4047-4B2D-85A5-FAF37CB14435.png">
 <div class="pills"><span>0,05 centavinhos por número</span><span class="verde">R$ 1.000,00 no PIX</span></div>
+</div>
+
+<div class="card">
+<div class="federal">
+<h3 style="margin:0">🎲 SORTEIO PELA LOTERIA FEDERAL</h3>
+<p>Ganha quem tiver o número igual aos <b>5 últimos dígitos do 1º prêmio</b> da Loteria Federal.</p>
+<p style="font-size:13px">Ex: Se o 1º prêmio for 12<b>34567</b>, ganha o número <b>34567</b>.<br>Se ninguém tiver, ganha o número mais próximo.</p>
+<p style="font-size:13px">Sorteio oficial da 【entity-Caixa¦canonical_name=Caixa】, 100% transparente!</p>
+</div>
 </div>
 
 <div class="card" id="tela1">
@@ -100,10 +111,11 @@ button.sec{background:#eee;color:#000}
 <div class="card" id="telaCheckout" style="display:none">
 <h2>Checkout</h2>
 <p>VOCÊ ESTÁ ADQUIRINDO - <b>R$ 1.000,00 em sua conta no PIX</b></p>
+<p>Sorteio pela Loteria Federal - 1º prêmio</p>
 <p id="resumoCheck"></p>
 <input id="nome" placeholder="Seu nome completo">
 <input id="zap" placeholder="Seu WhatsApp">
-<p style="font-size:13px"><input type="checkbox" id="termos" checked style="width:auto"> Ao realizar este pagamento declaro que li e concordo com os termos.</p>
+<p style="font-size:13px"><input type="checkbox" id="termos" checked style="width:auto"> Ao realizar este pagamento declaro que li e concordo com os termos. O sorteio será pela Loteria Federal.</p>
 <button onclick="concluir()">Concluir reserva -></button>
 </div>
 
@@ -154,9 +166,9 @@ function criarCadastro(){fecharMenu();irCheckout();alert('Preencha seu nome e Wh
 function abrirPagina(tipo){
 fecharMenu();
 let tit='',txt='';
-if(tipo=='ganhadores'){tit='🏆 Ganhadores';txt='<p><b>Edição 1 - Em andamento</b><br>O ganhador será divulgado aqui após o sorteio.</p><p>Boa sorte!</p>';}
-if(tipo=='avisos'){tit='📣 Avisos oficiais';txt='<p><b>1.</b> Compre só pelo site oficial fariasrifas.com.br</p><p><b>2.</b> Nunca pague por mensagem direta, só pelo PIX do site.</p><p><b>3.</b> Sorteio da Edição 1 em breve, fique ligado!</p>';}
-if(tipo=='artigos'){tit='📰 Artigos e novidades';txt='<p><b>Como funciona?</b><br>Você escolhe quantos números quer, paga no PIX e concorre a R$ 1.000,00.</p><p><b>Quanto mais números, mais chances!</b><br>Cada número é uma chance diferente de ganhar.</p>';}
+if(tipo=='ganhadores'){tit='🏆 Ganhadores';txt='<p><b>Edição 1 - Sorteio pela Loteria Federal</b><br>O ganhador será o número igual aos 5 últimos dígitos do 1º prêmio da Federal. Será divulgado aqui após o sorteio oficial da Caixa.</p>';}
+if(tipo=='avisos'){tit='📣 Avisos oficiais';txt='<p><b>1.</b> Sorteio pela Loteria Federal - 1º prêmio.</p><p><b>2.</b> Compre só pelo site oficial fariasrifas.com.br</p><p><b>3.</b> Nunca pague por mensagem direta, só pelo PIX do site.</p>';}
+if(tipo=='artigos'){tit='📰 Artigos e novidades';txt='<p><b>Como funciona o sorteio pela Federal?</b><br>Você compra seus números, espera o sorteio da Loteria Federal da Caixa. Ganha quem tiver o número igual aos 5 últimos dígitos do 1º prêmio.</p><p><b>Quanto mais números, mais chances!</b></p>';}
 if(tipo=='suporte'){tit='🎧 Suporte';txt='<p>Precisa de ajuda? Chama no WhatsApp!</p>';}
 document.getElementById('tituloPagina').innerText=tit;
 document.getElementById('textoPagina').innerHTML=txt;
