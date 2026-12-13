@@ -12,30 +12,50 @@ body{background:#000;color:#fff;font-family:Arial;text-align:center;margin:0;pad
 input{width:90%;padding:12px;margin:6px;border-radius:8px;border:1px solid #333}
 button{background:#00c853;color:#000;font-weight:bold;border:none;padding:14px;border-radius:10px;width:95%;font-size:16px;margin-top:8px}
 button.sec{background:#fff}
+.pag{background:#fff;color:#000;border-radius:15px;max-width:500px;margin:15px auto;padding:20px;text-align:left}
+.pixbox{background:#eee;border-radius:8px;padding:10px;word-break:break-all;font-size:13px}
+.timer{font-size:28px;font-weight:bold;text-align:center}
+.barra{background:#ddd;border-radius:10px;height:12px;overflow:hidden}
+.barra div{background:#00c853;height:12px;width:100%}
 </style>
 </head>
 <body>
 <center><img src="farias_rifas_logo_cutout.png" width="300"></center>
-<div class="card">
+
+<div class="card" id="tela1">
 <div class="prize">R$ 1.000,00 em sua conta no PIX</div>
 <p>Apenas 0,05 centavinhos por numero</p>
 <p><b>Compra minima: 60 numeros - R$ 3,00</b></p>
 <h3>Quantos numeros voce quer?</h3>
-<input id="qtd" type="number" min="60" max="1000" value="60" placeholder="Ex: 60">
+<input id="qtd" type="number" min="60" max="1000" value="60">
 <button class="sec" onclick="gerar()">GERAR MEUS NUMEROS AUTOMATICO</button>
 <div class="numbox" id="meus"><b>Seus numeros:</b> Nenhum ainda</div>
 <p id="total"><b>Total: R$ 0,00</b></p>
 <input id="nome" placeholder="Seu nome completo">
 <input id="zap" placeholder="Seu WhatsApp">
-<button onclick="reservar()">RESERVAR MEUS NUMEROS</button>
+<button onclick="concluir()">CONCLUIR RESERVA</button>
 </div>
-<center><img src="IMG_4002.jpeg" width="220"></center>
-<center><p>Pague com QR ou copie a chave PIX:</p></center>
-<center><p>62b9f2cb-213a-45c4-80f4-3a9563772ffc</p></center>
-<center><p>Nome: Farias - Nubank</p></center>
+
+<div class="pag" id="tela2" style="display:none">
+<p style="text-align:center"><b>! Aguardando pagamento! Finalize</b></p>
+<p class="timer">Voce tem <span id="tempo">09:59</span> para pagar</p>
+<div class="barra"><div id="barra"></div></div>
+<p><b>1</b> Copie e cole no app do banco para pagar.</p>
+<div class="pixbox" id="chave">62b9f2cb-213a-45c4-80f4-3a9563772ffc</div>
+<button onclick="copiar()">Copiar codigo PIX</button>
+<button class="sec" onclick="mostraQR()">Exibir QR Code</button>
+<center><div id="qr" style="display:none"><img src="IMG_4002.jpeg" width="220"></div></center>
+<p><b>2</b> Abra o app do seu banco e escolha a opcao PIX.</p>
+<p><b>3</b> Selecione PIX copia e cola, cole o codigo e confirme.</p>
+<p id="resumoPag" style="text-align:center"></p>
+<p style="text-align:center;font-size:13px">Apos pagar, mande o comprovante no WhatsApp para confirmar seus numeros.</p>
+<button onclick="whats()">JA PAGUEI - MANDAR COMPROVANTE</button>
+</div>
+
 <script>
 let sel=[];
 let vendidos=[3,7,15,22,31,45,50,67,80,90,99,100];
+let timerId=null;
 function gerar(){
 let qtd=parseInt(document.getElementById('qtd').value)||60;
 if(qtd<60){alert('Compra minima: 60 numeros');document.getElementById('qtd').value=60;qtd=60;}
@@ -50,14 +70,18 @@ let texto=sel.map(n=>String(n).padStart(5,'0')).join(', ');
 document.getElementById('meus').innerHTML='<b>Seus numeros:</b> '+texto;
 document.getElementById('total').innerHTML='<b>Total: R$ '+(sel.length*0.05).toFixed(2).replace('.',',')+'</b>';
 }
-function reservar(){
+function concluir(){
 if(!sel.length) return alert('Aperta primeiro em GERAR MEUS NUMEROS AUTOMATICO');
 if(sel.length<60) return alert('Compra minima: 60 numeros');
 if(!document.getElementById('nome').value) return alert('Digite seu nome');
+document.getElementById('tela1').style.display='none';
+document.getElementById('tela2').style.display='block';
 let nums=sel.map(n=>String(n).padStart(5,'0')).join(', ');
-let msg='Ola Farias Rifas! Quero reservar os numeros: '+nums+' - Nome: '+document.getElementById('nome').value+' - Total: R$ '+(sel.length*0.05).toFixed(2)+' - Vou pagar via PIX';
-window.open('https://wa.me/5579996531977?text='+encodeURIComponent(msg));
-}
-</script>
-</body>
-</html>
+document.getElementById('resumoPag').innerHTML='<b>'+sel.length+' numeros - Total: R$ '+(sel.length*0.05).toFixed(2).replace('.',',')+'</b><br>'+nums;
+let seg=599;
+clearInterval(timerId);
+timerId=setInterval(()=>{
+let m=Math.floor(seg/60); let s=seg%60;
+document.getElementById('tempo').innerText=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+document.getElementById('barra').style.width=(seg/599*100)+'%';
+if(seg<=0){clearInterval(timerId);alert('Tempo acabou
