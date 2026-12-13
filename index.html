@@ -45,6 +45,7 @@ button.sec{background:#eee;color:#000}
 .menu .tit{font-size:12px;opacity:0.6;margin:15px 0 5px}
 .federal{background:#0a2a5e;color:#fff;border-radius:15px;padding:15px;text-align:center}
 .federal b{color:#ffe600}
+textarea{width:92%;padding:12px;border-radius:8px;border:1px solid #ccc}
 </style>
 </head>
 <body>
@@ -65,6 +66,8 @@ button.sec{background:#eee;color:#000}
 <a href="#" onclick="abrirPagina('avisos')">📣 Avisos oficiais</a>
 <a href="#" onclick="abrirPagina('artigos')">📰 Artigos e novidades</a>
 <a href="#" onclick="abrirPagina('suporte')">🎧 Suporte</a>
+<div class="tit">SÓ DONO</div>
+<a href="#" onclick="abrirDono()">🔑 Conferir ganhador (Dono)</a>
 </div>
 
 <div class="topo">
@@ -85,7 +88,7 @@ button.sec{background:#eee;color:#000}
 <h3 style="margin:0">🎲 SORTEIO PELA LOTERIA FEDERAL</h3>
 <p>Ganha quem tiver o número igual aos <b>5 últimos dígitos do 1º prêmio</b> da Loteria Federal.</p>
 <p style="font-size:13px">Ex: Se o 1º prêmio for 12<b>34567</b>, ganha o número <b>34567</b>.<br>Se ninguém tiver, ganha o número mais próximo.</p>
-<p style="font-size:13px">Sorteio oficial da 【entity-Caixa¦canonical_name=Caixa】, 100% transparente!</p>
+<p style="font-size:13px">Sorteio oficial da Caixa, 100% transparente!</p>
 </div>
 </div>
 
@@ -148,6 +151,17 @@ button.sec{background:#eee;color:#000}
 <button onclick="fecharPagina()">Fechar</button>
 </div></div>
 
+<div class="modal" id="modalDono"><div>
+<h3>🔑 Conferir ganhador - Dono</h3>
+<p><b>Passo 1:</b> Veja o 1º prêmio da Federal no site da Caixa e digite aqui:</p>
+<input id="federalInput" placeholder="Ex: 1234567">
+<p><b>Passo 2 (opcional):</b> Cole aqui os números que você vendeu:</p>
+<textarea id="listaVendida" rows="4" placeholder="Ex: 00001, 12345, 34567"></textarea>
+<button onclick="conferir()">Conferir quem ganhou</button>
+<div id="resultadoDono" style="margin-top:10px"></div>
+<button class="sec" onclick="fecharDono()">Fechar</button>
+</div></div>
+
 <script>
 let sel=[];
 let vendidos=[3,7,15,22,31,45,50,67,80,90,99,100];
@@ -163,6 +177,21 @@ function fecharMenu(){document.getElementById('menu').classList.remove('aberto')
 function irInicio(){fecharMenu();document.getElementById('telaCheckout').style.display='none';document.getElementById('tela2').style.display='none';document.getElementById('tela1').style.display='block';window.scrollTo(0,0);}
 function entrar(){fecharMenu();verMeus();}
 function criarCadastro(){fecharMenu();irCheckout();alert('Preencha seu nome e WhatsApp para criar seu cadastro!');}
+function abrirDono(){fecharMenu();document.getElementById('modalDono').style.display='block';}
+function fecharDono(){document.getElementById('modalDono').style.display='none';}
+function conferir(){
+let f=document.getElementById('federalInput').value.replace(/\D/g,'');
+if(f.length<5) return alert('Digite o 1º prêmio da Federal, ex: 1234567');
+let ganhador=f.slice(-5);
+let lista=document.getElementById('listaVendida').value;
+let html='<p><b>1º prêmio da Federal:</b> '+f+'</p><p style="font-size:20px"><b>Número ganhador: '+ganhador+'</b></p>';
+if(!lista){html+='<p>Agora procura esse número <b>'+ganhador+'</b> no seu WhatsApp, nos comprovantes que te mandaram. Quem tiver ele, ganhou!</p>';}
+else{
+if(lista.includes(ganhador)){html+='<p style="color:green"><b>✅ ESSE NÚMERO FOI VENDIDO! Alguém ganhou!</b></p>';}
+else{html+='<p style="color:red"><b>❌ Ninguém comprou o número exato.</b> Procure o número mais próximo que foi vendido.</p>';}
+}
+document.getElementById('resultadoDono').innerHTML=html;
+}
 function abrirPagina(tipo){
 fecharMenu();
 let tit='',txt='';
