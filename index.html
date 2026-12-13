@@ -50,57 +50,59 @@ textarea{width:92%;padding:12px;border-radius:8px;border:1px solid #ccc;-webkit-
 .opcao{border:2px solid #eee;border-radius:15px;padding:15px;margin:12px 0}
 .opcao.destaque{border-color:#00a651;background:#f0fff5}
 .copiaManual{background:#fff;border:2px dashed #0a2a5e;border-radius:12px;padding:12px;word-break:break-all;-webkit-user-select:text;user-select:text;font-size:13px;margin-top:10px}
+.qrGrande{background:#f0fff5;border:2px solid #00a651;border-radius:15px;padding:15px;text-align:center;margin:12px 0}
 </style>
 </head>
 <body>
 
 <div class="menu" id="menu">
-<div style="text-align:right"><span onclick="fecharMenu()" style="font-size:22px;cursor:pointer">✕</span></div>
+<div style="text-align:right"><span onclick="fecharMenu()" style="font-size:22px;cursor:pointer">X</span></div>
 <center><img src="farias_rifas_logo_cutout.png" width="130"></center>
 <div class="box">
-<b>Entre para acompanhar seus títulos</b><br><small>Consulte compras, títulos e prêmios em um só lugar.</small>
-<div class="botoes"><button class="branco" onclick="entrar()">➔ Entrar</button><button class="trans" onclick="criarCadastro()">Criar cadastro</button></div>
+<b>Entre para acompanhar seus titulos</b><br><small>Consulte compras, titulos e premios em um so lugar.</small>
+<div class="botoes"><button class="branco" onclick="entrar()">Entrar</button><button class="trans" onclick="criarCadastro()">Criar cadastro</button></div>
 </div>
 <div class="tit">PRINCIPAL</div>
-<a href="#" onclick="irInicio()">🏠 Início</a>
-<a href="#" onclick="irInicio()">🗂️ Campanhas</a>
-<a href="#" onclick="verMeus()">🎟️ Meus títulos</a>
-<a href="#" onclick="abrirPagina('ganhadores')">🏆 Ganhadores</a>
+<a href="#" onclick="irInicio()">Inicio</a>
+<a href="#" onclick="irInicio()">Campanhas</a>
+<a href="#" onclick="verMeus()">Meus titulos</a>
+<a href="#" onclick="abrirPagina('ganhadores')">Ganhadores</a>
 <div class="tit">COMUNIDADE</div>
-<a href="#" onclick="abrirPagina('avisos')">📣 Avisos oficiais</a>
-<a href="#" onclick="abrirPagina('artigos')">📰 Artigos e novidades</a>
-<a href="#" onclick="abrirPagina('suporte')">🎧 Suporte</a>
-<div class="tit">SÓ DONO</div>
-<a href="#" onclick="abrirDono()">🔑 Conferir ganhador (Dono)</a>
+<a href="#" onclick="abrirPagina('avisos')">Avisos oficiais</a>
+<a href="#" onclick="abrirPagina('artigos')">Artigos e novidades</a>
+<a href="#" onclick="abrirPagina('suporte')">Suporte</a>
+<div class="tit">SO DONO</div>
+<a href="#" onclick="abrirDono()">Conferir ganhador (Dono)</a>
 </div>
 
 <div class="topo">
-<span onclick="abrirMenu()">☰</span>
+<span onclick="abrirMenu()">Menu</span>
 <img src="farias_rifas_logo_cutout.png">
-<span onclick="verMeus()">🛒 Meus números</span>
+<span onclick="verMeus()">Meus numeros</span>
 </div>
 
 <div class="banner">
-<span class="tag">Edição 1 - LOTERIA FEDERAL</span>
-<span class="tag2">⏱ Sorteio em <span id="sorteio">10:41:47</span></span>
+<span class="tag">Edicao 1 - LOTERIA FEDERAL</span>
+<span class="tag2">Sorteio em <span id="sorteio">10:41:47</span></span>
 <img src="589AF830-4047-4B2D-85A5-FAF37CB14435.png">
-<div class="pills"><span>0,05 centavinhos por número</span><span class="verde">R$ 1.000,00 no PIX</span></div>
+<div class="pills"><span>0,05 centavinhos por numero</span><span class="verde">R$ 1.000,00 no PIX</span></div>
 </div>
 
 <div class="card">
 <div class="federal">
-<h3 style="margin:0">🎲 SORTEIO PELA LOTERIA FEDERAL</h3>
-<p>Ganha quem tiver o número igual aos <b>5 últimos dígitos do 1º prêmio</b> da Loteria Federal.</p>
-<p style="font-size:13px">Ex: Se o 1º prêmio for 12<b>34567</b>, ganha o número <b>34567</b>.<br>Se ninguém tiver, ganha o número mais próximo.</p>
+<h3 style="margin:0">SORTEIO PELA LOTERIA FEDERAL</h3>
+<p>Ganha quem tiver o numero igual aos <b>5 ultimos digitos do 1o premio</b> da Loteria Federal.</p>
+<p style="font-size:13px">Ex: Se o 1o premio for 1234567, ganha o numero <b>34567</b>.<br>Se ninguem tiver, ganha o numero mais proximo.</p>
+<p style="font-size:13px">Sorteio oficial da 【entity-Caixa¦canonical_name=Caixa】, 100% transparente!</p>
 </div>
 </div>
 
 <div class="card" id="tela1">
-<h3>Quantos números?</h3>
+<h3>Quantos numeros?</h3>
 <div class="qtds">
-<button onclick="setQtd(60,this)">+60<br><small>números</small></button>
-<button class="on" onclick="setQtd(100,this)"><span class="mais">Mais escolhido</span>+100<br><small>números</small></button>
-<button onclick="setQtd(200,this)">+200<br><small>números</small></button>
+<button onclick="setQtd(60,this)">+60<br><small>numeros</small></button>
+<button class="on" onclick="setQtd(100,this)"><span class="mais">Mais escolhido</span>+100<br><small>numeros</small></button>
+<button onclick="setQtd(200,this)">+200<br><small>numeros</small></button>
 </div>
 <div class="step">
 <button onclick="muda(-10)">-</button>
@@ -108,59 +110,64 @@ textarea{width:92%;padding:12px;border-radius:8px;border:1px solid #ccc;-webkit-
 <button onclick="muda(10)">+</button>
 </div>
 <p id="total2" style="text-align:center"><b>Total: R$ 5,00</b></p>
-<p style="text-align:center;font-size:13px"><b>Compra mínima: 60 números - R$ 3,00</b></p>
+<p style="text-align:center;font-size:13px"><b>Compra minima: 60 numeros - R$ 3,00</b></p>
 <button onclick="irCheckout()">Participar <span id="btnTotal">R$ 5,00 -></span></button>
 <p style="text-align:center;font-size:12px;color:#555">Compra 100% segura</p>
-<button class="sec" onclick="verMeus()">Ver meus números comprados</button>
+<button class="sec" onclick="verMeus()">Ver meus numeros comprados</button>
 </div>
 
 <div class="card" id="telaCheckout" style="display:none">
 <h2>Checkout</h2>
-<p>VOCÊ ESTÁ ADQUIRINDO - <b>R$ 1.000,00 em sua conta no PIX</b></p>
-<p>Sorteio pela Loteria Federal - 1º prêmio</p>
+<p>VOCE ESTA ADQUIRINDO - <b>R$ 1.000,00 em sua conta no PIX</b></p>
+<p>Sorteio pela Loteria Federal - 1o premio</p>
 <p id="resumoCheck"></p>
 <input id="nome" placeholder="Seu nome completo">
 <input id="zap" placeholder="Seu WhatsApp - ex: 79 99653-1977">
-<p style="font-size:13px"><input type="checkbox" id="termos" checked style="width:auto"> Ao realizar este pagamento declaro que li e concordo com os termos. O sorteio será pela Loteria Federal.</p>
+<p style="font-size:13px"><input type="checkbox" id="termos" checked style="width:auto"> Ao realizar este pagamento declaro que li e concordo com os termos. O sorteio sera pela Loteria Federal.</p>
 <button onclick="concluir()">Concluir reserva -></button>
 </div>
 
 <div class="card" id="tela2" style="display:none">
 <p style="text-align:center"><b>! Aguardando pagamento! Finalize</b></p>
-<p class="timer">Você tem <span id="tempo">09:59</span> para pagar</p>
+<p class="timer">Voce tem <span id="tempo">09:59</span> para pagar</p>
 <div class="barra"><div id="barra"></div></div>
-<p><b>Valor a pagar: <span id="valorPagar" style="color:#00a651;font-size:18px">R$ 0,00</span></b></p>
+<p style="text-align:center;font-size:22px"><b>Valor a pagar: <span id="valorPagar" style="color:#00a651">R$ 0,00</span></b></p>
 
-<div class="aviso">⚠️ <b>NO IPHONE:</b><br>Se o botão não copiar, <b>aperta e segura o dedo</b> em cima do código abaixo, clica em <b>Selecionar Tudo > Copiar</b>. Funciona 100%!</div>
+<div class="qrGrande">
+<h3 style="margin:0;color:#00a651">JEITO CERTO - VALOR VEM SOZINHO</h3>
+<p style="font-size:13px">Aponta a camera do app do banco para esse QR.<br><b>NAO vai em Transferir!</b><br>Vai em: <b>PIX - Pagar - Ler QR Code</b></p>
+<img id="qrImg" src="" width="230">
+<p style="font-size:13px"><b>Vai aparecer sozinho: FARIAS RIFAS - <span class="valorTxt">R$ 0,00</span></b></p>
+</div>
 
-<div class="opcao destaque">
-<h3 style="margin:0">OPÇÃO 1 - Mais fácil ✅</h3>
-<p style="font-size:13px">Copia a chave, cola em <b>Transferir / PIX</b> e digita o valor.</p>
-<div class="copiaManual" id="chaveTexto">62b9f2cb-213a-45c4-80f4-3a9563772ffc</div>
-<button onclick="copiarChave()">Copiar CHAVE PIX</button>
-<p style="font-size:12px;text-align:center">Depois digite o valor: <b><span class="valorTxt">R$ 0,00</span></b><br>Nome: Farias - 【entity-Nubank¦canonical_name=Nubank】</p>
+<div class="aviso"><b>POR QUE NA SUA FOTO FICOU R$ 0,00?</b><br>Porque voce foi em <b>Transferir</b>. No Transferir o banco sempre deixa 0,00 e voce tem que digitar.<br>Para o valor vir sozinho, tem que usar o <b>QR Code</b> acima ou o <b>PIX Copia e Cola</b> abaixo.</div>
+
+<div class="opcao">
+<h3 style="margin:0">PIX Copia e Cola - Valor ja vem certo</h3>
+<p style="font-size:13px">Copia e cola em: <b>PIX - Pagar - PIX Copia e Cola</b>.<br>NAO cola em Transferir nem em "Para quem transferir"!</p>
+<textarea id="chavePix" readonly rows="3" onclick="this.focus();this.select()"></textarea>
+<button class="azul" onclick="copiarCopiaCola()">Copiar PIX COM VALOR</button>
 </div>
 
 <div class="opcao">
-<h3 style="margin:0">OPÇÃO 2 - Valor já vem certo ⚡</h3>
-<p style="font-size:13px">Copia o código e cola em <b>PIX > Pagar > PIX Copia e Cola</b>.<br>Não cola em "Para quem transferir"!</p>
-<textarea id="chavePix" readonly rows="3" onclick="this.focus();this.select()"></textarea>
-<button class="azul" onclick="copiarCopiaCola()">Copiar PIX COM VALOR</button>
-<button class="sec" onclick="mostraQR()">Exibir QR Code - Sem precisar copiar!</button>
-<center><div id="qr" style="display:none"><img id="qrImg" src="" width="220"><p style="font-size:12px">Abre o app do banco e escaneia, o valor já vem certo! Não precisa copiar nada!</p></div></center>
+<h3 style="margin:0">Se quiser usar Transferir - Vai ter que digitar</h3>
+<p style="font-size:13px">Aqui voce copia a chave, mas o valor vai ficar 0,00 e voce digita: <b><span class="valorTxt">R$ 0,00</span></b></p>
+<div class="copiaManual">62b9f2cb-213a-45c4-80f4-3a9563772ffc</div>
+<button onclick="copiarChave()">Copiar CHAVE PIX</button>
+<p style="font-size:12px;text-align:center">No iPhone nao copiou? Aperta e segura o dedo em cima da chave, clica em Selecionar Tudo - Copiar.</p>
 </div>
 
 <p id="resumoPag" style="text-align:center"></p>
 <div id="meusAqui"></div>
-<button onclick="whats()">JÁ PAGUEI - MANDAR COMPROVANTE</button>
-<button class="sec" onclick="verMeus()">Ver meus números</button>
+<button onclick="whats()">JA PAGUEI - MANDAR COMPROVANTE</button>
+<button class="sec" onclick="verMeus()">Ver meus numeros</button>
 </div>
 
 <div class="modal" id="modalMeus"><div>
-<h3>🎟️ Meus títulos</h3>
-<p>Digite o número do WhatsApp que você usou na compra:</p>
+<h3>Meus titulos</h3>
+<p>Digite o numero do WhatsApp que voce usou na compra:</p>
 <input id="buscaZap" placeholder="Ex: 79 99653-1977">
-<button onclick="buscarMeus()">Ver meus títulos</button>
+<button onclick="buscarMeus()">Ver meus titulos</button>
 <div id="listaMeus" style="margin-top:10px"></div>
 <button class="sec" onclick="fecharMeus()">Fechar</button>
 </div></div>
@@ -172,14 +179,14 @@ textarea{width:92%;padding:12px;border-radius:8px;border:1px solid #ccc;-webkit-
 </div></div>
 
 <div class="modal" id="modalDono"><div>
-<h3>🔑 Área do Dono - Só você</h3>
+<h3>Area do Dono - So voce</h3>
 <p>Digite a senha do dono para abrir:</p>
 <input id="senhaDono" type="password" placeholder="Senha do dono">
 <button onclick="verificarSenha()">Entrar</button>
 <div id="areaDono" style="display:none">
-<p><b>Passo 1:</b> Veja o 1º prêmio da Federal no site da 【entity-Caixa¦canonical_name=Caixa】 e digite aqui:</p>
+<p><b>Passo 1:</b> Veja o 1o premio da Federal no site da Caixa e digite aqui:</p>
 <input id="federalInput" placeholder="Ex: 1234567">
-<p><b>Passo 2 (opcional):</b> Cole aqui os números que você vendeu:</p>
+<p><b>Passo 2 (opcional):</b> Cole aqui os numeros que voce vendeu:</p>
 <textarea id="listaVendida" rows="4" placeholder="Ex: 00001, 12345, 34567"></textarea>
 <button onclick="conferir()">Conferir quem ganhou</button>
 <div id="resultadoDono" style="margin-top:10px"></div>
@@ -240,31 +247,31 @@ function abrirDono(){fecharMenu();document.getElementById('areaDono').style.disp
 function fecharDono(){document.getElementById('modalDono').style.display='none';}
 function verificarSenha(){
 if(document.getElementById('senhaDono').value=='1977'){document.getElementById('areaDono').style.display='block';}
-else{alert('Senha errada! Só o dono consegue abrir.');}
+else{alert('Senha errada! So o dono consegue abrir.');}
 }
 function conferir(){
 let f=document.getElementById('federalInput').value.replace(/\D/g,'');
-if(f.length<5) return alert('Digite o 1º prêmio da Federal, ex: 1234567');
+if(f.length<5) return alert('Digite o 1o premio da Federal, ex: 1234567');
 let ganhador=f.slice(-5);
 let lista=document.getElementById('listaVendida').value;
-let html='<p><b>1º prêmio da Federal:</b> '+f+'</p><p style="font-size:20px"><b>Número ganhador: '+ganhador+'</b></p>';
-if(!lista){html+='<p>Agora procura esse número <b>'+ganhador+'</b> no seu WhatsApp, nos comprovantes que te mandaram. Quem tiver ele, ganhou!</p>';}
+let html='<p><b>1o premio da Federal:</b> '+f+'</p><p style="font-size:20px"><b>Numero ganhador: '+ganhador+'</b></p>';
+if(!lista){html+='<p>Agora procura esse numero <b>'+ganhador+'</b> no seu WhatsApp, nos comprovantes que te mandaram. Quem tiver ele, ganhou!</p>';}
 else{
-if(lista.includes(ganhador)){html+='<p style="color:green"><b>✅ ESSE NÚMERO FOI VENDIDO! Alguém ganhou!</b></p>';}
-else{html+='<p style="color:red"><b>❌ Ninguém comprou o número exato.</b> Procure o número mais próximo que foi vendido.</p>';}
+if(lista.includes(ganhador)){html+='<p style="color:green"><b>ESSE NUMERO FOI VENDIDO! Alguem ganhou!</b></p>';}
+else{html+='<p style="color:red"><b>Ninguem comprou o numero exato.</b> Procure o numero mais proximo que foi vendido.</p>';}
 }
 document.getElementById('resultadoDono').innerHTML=html;
 }
 function abrirPagina(tipo){
 fecharMenu();
 let tit='',txt='';
-if(tipo=='ganhadores'){tit='🏆 Ganhadores';txt='<p><b>Edição 1 - Sorteio pela Loteria Federal</b><br>O ganhador será o número igual aos 5 últimos dígitos do 1º prêmio da Federal. Será divulgado aqui após o sorteio oficial da 【entity-Caixa¦canonical_name=Caixa】.</p>';}
-if(tipo=='avisos'){tit='📣 Avisos oficiais';txt='<p><b>1.</b> Sorteio pela Loteria Federal - 1º prêmio.</p><p><b>2.</b> Compre só pelo site oficial fariasrifas.com.br</p><p><b>3.</b> Nunca pague por mensagem direta, só pelo PIX do site.</p>';}
-if(tipo=='artigos'){tit='📰 Artigos e novidades';txt='<p><b>Como funciona o sorteio pela Federal?</b><br>Você compra seus números, espera o sorteio da Loteria Federal da 【entity-Caixa¦canonical_name=Caixa】. Ganha quem tiver o número igual aos 5 últimos dígitos do 1º prêmio.</p><p><b>Quanto mais números, mais chances!</b></p>';}
-if(tipo=='suporte'){tit='🎧 Suporte';txt='<p>Precisa de ajuda? Chama no WhatsApp!</p>';}
+if(tipo=='ganhadores'){tit='Ganhadores';txt='<p><b>Edicao 1 - Sorteio pela Loteria Federal</b><br>O ganhador sera o numero igual aos 5 ultimos digitos do 1o premio da Federal. Sera divulgado aqui apos o sorteio oficial.</p>';}
+if(tipo=='avisos'){tit='Avisos oficiais';txt='<p><b>1.</b> Sorteio pela Loteria Federal - 1o premio.</p><p><b>2.</b> Compre so pelo site oficial fariasrifas.com.br</p><p><b>3.</b> Nunca pague por mensagem direta, so pelo PIX do site.</p>';}
+if(tipo=='artigos'){tit='Artigos e novidades';txt='<p><b>Como funciona o sorteio pela Federal?</b><br>Voce compra seus numeros, espera o sorteio da Loteria Federal. Ganha quem tiver o numero igual aos 5 ultimos digitos do 1o premio.</p><p><b>Quanto mais numeros, mais chances!</b></p>';}
+if(tipo=='suporte'){tit='Suporte';txt='<p>Precisa de ajuda? Chama no WhatsApp!</p>';}
 document.getElementById('tituloPagina').innerText=tit;
 document.getElementById('textoPagina').innerHTML=txt;
-if(tipo=='suporte'){window.open('https://wa.me/5579996531977?text='+encodeURIComponent('Olá! Preciso de ajuda no Farias Rifas'));}
+if(tipo=='suporte'){window.open('https://wa.me/5579996531977?text='+encodeURIComponent('Ola! Preciso de ajuda no Farias Rifas'));}
 else{document.getElementById('modalPagina').style.display='block';}
 }
 function fecharPagina(){document.getElementById('modalPagina').style.display='none';}
@@ -300,7 +307,7 @@ function irCheckout(){
 gerar();
 document.getElementById('tela1').style.display='none';
 document.getElementById('telaCheckout').style.display='block';
-document.getElementById('resumoCheck').innerHTML=sel.length+' números - Total: R$ '+(sel.length*0.05).toFixed(2).replace('.',',');
+document.getElementById('resumoCheck').innerHTML=sel.length+' numeros - Total: R$ '+(sel.length*0.05).toFixed(2).replace('.',',');
 window.scrollTo(0,0);
 }
 function salvarCompra(){
@@ -320,9 +327,9 @@ document.getElementById('tela2').style.display='block';
 document.getElementById('valorPagar').innerText='R$ '+total.toFixed(2).replace('.',',');
 document.querySelectorAll('.valorTxt').forEach(e=>e.innerText='R$ '+total.toFixed(2).replace('.',','));
 document.getElementById('chavePix').value=pixAtual;
-document.getElementById('qrImg').src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(pixAtual);
-document.getElementById('resumoPag').innerHTML='<b>'+sel.length+' números - Total: R$ '+total.toFixed(2).replace('.',',')+'</b>';
-document.getElementById('meusAqui').innerHTML='<p><b>Seus números:</b></p>'+sel.map(n=>'<span class="num">'+String(n).padStart(5,'0')+'</span>').join('');
+document.getElementById('qrImg').src='https://api.qrserver.com/v1/create-qr-code/?size=230x230&data='+encodeURIComponent(pixAtual);
+document.getElementById('resumoPag').innerHTML='<b>'+sel.length+' numeros - Total: R$ '+total.toFixed(2).replace('.',',')+'</b>';
+document.getElementById('meusAqui').innerHTML='<p><b>Seus numeros:</b></p>'+sel.map(n=>'<span class="num">'+String(n).padStart(5,'0')+'</span>').join('');
 let seg=599; clearInterval(timerId);
 timerId=setInterval(()=>{
 let m=Math.floor(seg/60); let s=seg%60;
@@ -344,9 +351,9 @@ let compras=JSON.parse(localStorage.getItem('farias_compras')||'[]');
 let minhas=compras.filter(c=>soNumeros(c.zap).slice(-11)==busca.slice(-11) || soNumeros(c.zap)==busca);
 let html='';
 if(minhas.length==0){
-html='<p style="color:red"><b>Nenhum título encontrado para esse número.</b></p><p>Verifique se você digitou o mesmo número que usou na compra.</p>';
+html='<p style="color:red"><b>Nenhum titulo encontrado para esse numero.</b></p><p>Verifique se voce digitou o mesmo numero que usou na compra.</p>';
 }else{
-html='<p style="color:green"><b>✅ Achei '+minhas.length+' compra(s) para esse número!</b></p>';
+html='<p style="color:green"><b>Achei '+minhas.length+' compra(s) para esse numero!</b></p>';
 minhas.forEach((c,i)=>{
 html+='<hr><p><b>Compra '+(i+1)+' - '+c.data+'</b><br>'+c.nome+' - R$ '+c.total+'</p>';
 html+=c.numeros.map(n=>'<span class="num">'+String(n).padStart(5,'0')+'</span>').join('');
@@ -371,16 +378,15 @@ ta.focus();ta.select();ta.setSelectionRange(0,99999);
 try{
 var ok=document.execCommand('copy');
 if(ok){alert(msg);}
-else{alert('Não copiou sozinho! Aperta e segura o dedo em cima do código e clica em Copiar.');}
-}catch(e){alert('Aperta e segura o dedo em cima do código e clica em Selecionar Tudo > Copiar');}
+else{alert('Nao copiou sozinho! Aperta e segura o dedo em cima do codigo e clica em Copiar.');}
+}catch(e){alert('Aperta e segura o dedo em cima do codigo e clica em Selecionar Tudo - Copiar');}
 setTimeout(function(){try{document.body.removeChild(ta);}catch(e){}},500);
 }
 function copiarChave(){copiarTexto('62b9f2cb-213a-45c4-80f4-3a9563772ffc','Chave copiada! Cola em Transferir / PIX e digita o valor.');}
-function copiarCopiaCola(){copiarTexto(pixAtual,'PIX com valor copiado! Agora vai em PIX > Pagar > PIX Copia e Cola e cola lá. NÃO cola em Transferir!');}
-function mostraQR(){let q=document.getElementById('qr');q.style.display=q.style.display=='none'?'block':'none';}
+function copiarCopiaCola(){copiarTexto(pixAtual,'PIX com valor copiado! Agora vai em PIX - Pagar - PIX Copia e Cola e cola la. NAO cola em Transferir!');}
 function whats(){
 let nums=sel.map(n=>String(n).padStart(5,'0')).join(', ');
-let msg='Olá Farias Rifas! Paguei R$ '+(sel.length*0.05).toFixed(2)+' - Números: '+nums+' - Nome: '+document.getElementById('nome').value+' - Segue comprovante';
+let msg='Ola Farias Rifas! Paguei R$ '+(sel.length*0.05).toFixed(2)+' - Numeros: '+nums+' - Nome: '+document.getElementById('nome').value+' - Segue comprovante';
 window.open('https://wa.me/5579996531977?text='+encodeURIComponent(msg));
 }
 </script>
