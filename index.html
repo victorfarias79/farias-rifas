@@ -8,7 +8,7 @@
 body{background:#f2f2f2;color:#000;font-family:Arial;margin:0;padding:0;text-align:center}
 .topo{background:#0a2a5e;display:flex;justify-content:space-between;align-items:center;padding:12px 15px;color:#fff}
 .topo img{width:120px}
-.topo span{font-size:13px;color:#ffe600;font-weight:bold;cursor:pointer}
+.topo span{font-size:18px;color:#ffe600;font-weight:bold;cursor:pointer}
 .banner{background:#ffcc00;border-radius:20px;max-width:520px;margin:12px auto;padding:12px;color:#000;position:relative}
 .banner img{width:100%;border-radius:12px}
 .pills{display:flex;justify-content:space-between;margin-top:10px;gap:8px}
@@ -33,13 +33,40 @@ button.sec{background:#eee;color:#000}
 .tag2{position:absolute;top:18px;right:18px;background:#000;color:#ffe600;padding:8px 12px;border-radius:20px;font-weight:bold;font-size:13px}
 .modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);display:none;z-index:99;padding:20px}
 .modal div{background:#fff;border-radius:15px;padding:20px;max-width:400px;margin:40px auto;text-align:left;max-height:80vh;overflow:auto}
-.num{ display:inline-block;background:#ffcc00;padding:5px 8px;border-radius:8px;margin:3px;font-weight:bold;font-size:13px}
+.num{display:inline-block;background:#ffcc00;padding:5px 8px;border-radius:8px;margin:3px;font-weight:bold;font-size:13px}
+.menu{position:fixed;top:0;left:0;bottom:0;width:85%;max-width:340px;background:#0a2a5e;color:#fff;z-index:100;transform:translateX(-110%);transition:0.3s;padding:18px;text-align:left;overflow:auto}
+.menu.aberto{transform:translateX(0)}
+.menu .box{background:rgba(255,255,255,0.08);border-radius:15px;padding:15px;margin-bottom:15px}
+.menu .botoes{display:flex;gap:8px;margin-top:10px}
+.menu .botoes button{padding:10px;font-size:14px}
+.menu .botoes button.branco{background:#fff;color:#0a2a5e}
+.menu .botoes button.trans{background:transparent;border:1px solid #fff;color:#fff}
+.menu a{display:block;background:rgba(255,255,255,0.07);color:#fff;text-decoration:none;padding:13px;border-radius:12px;margin:7px 0;font-size:16px}
+.menu .tit{font-size:12px;opacity:0.6;margin:15px 0 5px}
 </style>
 </head>
 <body>
 
+<div class="menu" id="menu">
+<div style="text-align:right"><span onclick="fecharMenu()" style="font-size:22px;cursor:pointer">✕</span></div>
+<center><img src="farias_rifas_logo_cutout.png" width="130"></center>
+<div class="box">
+<b>Entre para acompanhar seus títulos</b><br><small>Consulte compras, títulos e prêmios em um só lugar.</small>
+<div class="botoes"><button class="branco" onclick="entrar()">➔ Entrar</button><button class="trans" onclick="criarCadastro()">Criar cadastro</button></div>
+</div>
+<div class="tit">PRINCIPAL</div>
+<a href="#" onclick="irInicio()">🏠 Início</a>
+<a href="#" onclick="irInicio()">🗂️ Campanhas</a>
+<a href="#" onclick="verMeus()">🎟️ Meus títulos</a>
+<a href="#" onclick="abrirPagina('ganhadores')">🏆 Ganhadores</a>
+<div class="tit">COMUNIDADE</div>
+<a href="#" onclick="abrirPagina('avisos')">📣 Avisos oficiais</a>
+<a href="#" onclick="abrirPagina('artigos')">📰 Artigos e novidades</a>
+<a href="#" onclick="abrirPagina('suporte')">🎧 Suporte</a>
+</div>
+
 <div class="topo">
-<span>☰</span>
+<span onclick="abrirMenu()">☰</span>
 <img src="farias_rifas_logo_cutout.png">
 <span onclick="verMeus()">🛒 Meus números</span>
 </div>
@@ -103,6 +130,12 @@ button.sec{background:#eee;color:#000}
 <button onclick="fecharMeus()">Fechar</button>
 </div></div>
 
+<div class="modal" id="modalPagina"><div>
+<h3 id="tituloPagina"></h3>
+<div id="textoPagina"></div>
+<button onclick="fecharPagina()">Fechar</button>
+</div></div>
+
 <script>
 let sel=[];
 let vendidos=[3,7,15,22,31,45,50,67,80,90,99,100];
@@ -113,6 +146,24 @@ let h=Math.floor(segSorteio/3600);let m=Math.floor(segSorteio%3600/60);let s=seg
 document.getElementById('sorteio').innerText=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
 if(segSorteio>0)segSorteio--;
 },1000);
+function abrirMenu(){document.getElementById('menu').classList.add('aberto');}
+function fecharMenu(){document.getElementById('menu').classList.remove('aberto');}
+function irInicio(){fecharMenu();document.getElementById('telaCheckout').style.display='none';document.getElementById('tela2').style.display='none';document.getElementById('tela1').style.display='block';window.scrollTo(0,0);}
+function entrar(){fecharMenu();verMeus();}
+function criarCadastro(){fecharMenu();irCheckout();alert('Preencha seu nome e WhatsApp para criar seu cadastro!');}
+function abrirPagina(tipo){
+fecharMenu();
+let tit='',txt='';
+if(tipo=='ganhadores'){tit='🏆 Ganhadores';txt='<p><b>Edição 1 - Em andamento</b><br>O ganhador será divulgado aqui após o sorteio.</p><p>Boa sorte!</p>';}
+if(tipo=='avisos'){tit='📣 Avisos oficiais';txt='<p><b>1.</b> Compre só pelo site oficial fariasrifas.com.br</p><p><b>2.</b> Nunca pague por mensagem direta, só pelo PIX do site.</p><p><b>3.</b> Sorteio da Edição 1 em breve, fique ligado!</p>';}
+if(tipo=='artigos'){tit='📰 Artigos e novidades';txt='<p><b>Como funciona?</b><br>Você escolhe quantos números quer, paga no PIX e concorre a R$ 1.000,00.</p><p><b>Quanto mais números, mais chances!</b><br>Cada número é uma chance diferente de ganhar.</p>';}
+if(tipo=='suporte'){tit='🎧 Suporte';txt='<p>Precisa de ajuda? Chama no WhatsApp!</p>';}
+document.getElementById('tituloPagina').innerText=tit;
+document.getElementById('textoPagina').innerHTML=txt;
+if(tipo=='suporte'){window.open('https://wa.me/5579996531977?text='+encodeURIComponent('Olá! Preciso de ajuda no Farias Rifas'));}
+else{document.getElementById('modalPagina').style.display='block';}
+}
+function fecharPagina(){document.getElementById('modalPagina').style.display='none';}
 function atualiza(){
 let q=parseInt(document.getElementById('qtd').value)||60;
 if(q<60){q=60;document.getElementById('qtd').value=60;}
@@ -159,9 +210,8 @@ if(!document.getElementById('termos').checked) return alert('Aceite os termos');
 salvarCompra();
 document.getElementById('telaCheckout').style.display='none';
 document.getElementById('tela2').style.display='block';
-let nums=sel.map(n=>'<span class="num">'+String(n).padStart(5,'0')+'</span>').join('');
 document.getElementById('resumoPag').innerHTML='<b>'+sel.length+' números - Total: R$ '+(sel.length*0.05).toFixed(2).replace('.',',')+'</b>';
-document.getElementById('meusAqui').innerHTML='<p><b>Seus números:</b></p>'+nums;
+document.getElementById('meusAqui').innerHTML='<p><b>Seus números:</b></p>'+sel.map(n=>'<span class="num">'+String(n).padStart(5,'0')+'</span>').join('');
 let seg=599; clearInterval(timerId);
 timerId=setInterval(()=>{
 let m=Math.floor(seg/60); let s=seg%60;
