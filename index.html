@@ -25,7 +25,6 @@ body{background:#f2f2f2;color:#000;font-family:Arial;margin:0;padding:0;text-ali
 input{width:92%;padding:12px;margin:6px;border-radius:8px;border:1px solid #ccc}
 button{background:#00a651;color:#fff;font-weight:bold;border:none;padding:15px;border-radius:12px;width:100%;font-size:17px;margin-top:8px}
 button.sec{background:#eee;color:#000}
-.pixbox{background:#eee;border-radius:8px;padding:12px;word-break:break-all;font-size:14px;text-align:center;font-weight:bold}
 .timer{font-size:26px;font-weight:bold;text-align:center}
 .barra{background:#ddd;border-radius:10px;height:12px;overflow:hidden}
 .barra div{background:#00a651;height:12px;width:100%}
@@ -117,7 +116,7 @@ textarea{width:92%;padding:12px;border-radius:8px;border:1px solid #ccc}
 <p>Sorteio pela Loteria Federal - 1º prêmio</p>
 <p id="resumoCheck"></p>
 <input id="nome" placeholder="Seu nome completo">
-<input id="zap" placeholder="Seu WhatsApp">
+<input id="zap" placeholder="Seu WhatsApp - ex: 79 99653-1977">
 <p style="font-size:13px"><input type="checkbox" id="termos" checked style="width:auto"> Ao realizar este pagamento declaro que li e concordo com os termos. O sorteio será pela Loteria Federal.</p>
 <button onclick="concluir()">Concluir reserva -></button>
 </div>
@@ -126,15 +125,16 @@ textarea{width:92%;padding:12px;border-radius:8px;border:1px solid #ccc}
 <p style="text-align:center"><b>! Aguardando pagamento! Finalize</b></p>
 <p class="timer">Você tem <span id="tempo">09:59</span> para pagar</p>
 <div class="barra"><div id="barra"></div></div>
-<p><b>1 - Copie a chave PIX abaixo:</b></p>
-<input id="chavePix" readonly value="62b9f2cb-213a-45c4-80f4-3a9563772ffc" onclick="this.select()" style="background:#eee;text-align:center;font-weight:bold">
+<p><b>Valor a pagar: <span id="valorPagar" style="color:#00a651;font-size:18px">R$ 0,00</span></b></p>
+<p><b>1 - Copie o PIX abaixo, o valor já vem certo:</b></p>
+<textarea id="chavePix" readonly rows="4" onclick="this.select()" style="background:#eee;font-size:12px;text-align:center"></textarea>
 <button onclick="copiar()">Copiar código PIX</button>
-<p style="font-size:12px;text-align:center">Se não copiar, aperte e segure na chave acima e clique em Copiar.</p>
-<button class="sec" onclick="mostraQR()">Exibir QR Code</button>
-<center><div id="qr" style="display:none"><img src="IMG_4002.jpeg" width="220"></div></center>
-<p><b>2</b> Abra o app do seu banco e escolha PIX.</p>
-<p><b>3</b> Selecione PIX copia e cola, cole o código e confirme.</p>
-<p>Nome: Farias - 【entity-Nubank¦canonical_name=Nubank】</p>
+<p style="font-size:12px;text-align:center">Ao colar no banco vai aparecer sozinho:<br><b>Para: FARIAS RIFAS - Valor: já preenchido</b></p>
+<button class="sec" onclick="mostraQR()">Exibir QR Code com valor</button>
+<center><div id="qr" style="display:none"><img id="qrImg" src="" width="220"><p style="font-size:12px">Escaneie, o valor já vem certo!</p></div></center>
+<p><b>2</b> Abra o app do seu banco e escolha PIX Copia e Cola.</p>
+<p><b>3</b> Cole o código e confirme. Não precisa digitar valor!</p>
+<p>Chave: 62b9f2cb-213a-45c4-80f4-3a9563772ffc<br>Nome: Farias - 【entity-Nubank¦canonical_name=Nubank】</p>
 <p id="resumoPag" style="text-align:center"></p>
 <div id="meusAqui"></div>
 <button onclick="whats()">JÁ PAGUEI - MANDAR COMPROVANTE</button>
@@ -142,9 +142,12 @@ textarea{width:92%;padding:12px;border-radius:8px;border:1px solid #ccc}
 </div>
 
 <div class="modal" id="modalMeus"><div>
-<h3>🎟️ Meus números</h3>
-<div id="listaMeus"></div>
-<button onclick="fecharMeus()">Fechar</button>
+<h3>🎟️ Meus títulos</h3>
+<p>Digite o número do 【entity-WhatsApp¦canonical_name=WhatsApp】 que você usou na compra:</p>
+<input id="buscaZap" placeholder="Ex: 79 99653-1977">
+<button onclick="buscarMeus()">Ver meus títulos</button>
+<div id="listaMeus" style="margin-top:10px"></div>
+<button class="sec" onclick="fecharMeus()">Fechar</button>
 </div></div>
 
 <div class="modal" id="modalPagina"><div>
@@ -159,7 +162,7 @@ textarea{width:92%;padding:12px;border-radius:8px;border:1px solid #ccc}
 <input id="senhaDono" type="password" placeholder="Senha do dono">
 <button onclick="verificarSenha()">Entrar</button>
 <div id="areaDono" style="display:none">
-<p><b>Passo 1:</b> Veja o 1º prêmio da Federal no site da 【entity-Caixa¦canonical_name=Caixa】 e digite aqui:</p>
+<p><b>Passo 1:</b> Veja o 1º prêmio da Federal no site da Caixa e digite aqui:</p>
 <input id="federalInput" placeholder="Ex: 1234567">
 <p><b>Passo 2 (opcional):</b> Cole aqui os números que você vendeu:</p>
 <textarea id="listaVendida" rows="4" placeholder="Ex: 00001, 12345, 34567"></textarea>
@@ -173,12 +176,46 @@ textarea{width:92%;padding:12px;border-radius:8px;border:1px solid #ccc}
 let sel=[];
 let vendidos=[3,7,15,22,31,45,50,67,80,90,99,100];
 let timerId=null;
+let pixAtual='';
 let segSorteio=10*3600+41*60+47;
 setInterval(()=>{
 let h=Math.floor(segSorteio/3600);let m=Math.floor(segSorteio%3600/60);let s=segSorteio%60;
 document.getElementById('sorteio').innerText=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
 if(segSorteio>0)segSorteio--;
 },1000);
+function soNumeros(s){return (s||'').replace(/\D/g,'');}
+function campo(id,valor){return id+String(valor.length).padStart(2,'0')+valor;}
+function crc16(str){
+let crc=0xFFFF;
+for(let i=0;i<str.length;i++){
+crc ^= str.charCodeAt(i) << 8;
+for(let j=0;j<8;j++){
+if(crc & 0x8000) crc = ((crc << 1) ^ 0x1021) & 0xFFFF;
+else crc = (crc << 1) & 0xFFFF;
+}
+}
+return crc;
+}
+function gerarPix(valor){
+let chave='62b9f2cb-213a-45c4-80f4-3a9563772ffc';
+let nome='FARIAS RIFAS';
+let cidade='ARACAJU';
+let txid='FARIAS'+Math.floor(Math.random()*1000000000).toString().padStart(9,'0');
+let p='';
+p+=campo('00','02');
+p+=campo('26', campo('00','BR.GOV.BCB.PIX')+campo('01',chave));
+p+=campo('52','0000');
+p+=campo('53','986');
+p+=campo('54', valor.toFixed(2));
+p+=campo('58','BR');
+p+=campo('59', nome);
+p+=campo('60', cidade);
+p+=campo('62', campo('05',txid));
+p+='6304';
+let crc=crc16(p);
+p+=crc.toString(16).toUpperCase().padStart(4,'0');
+return p;
+}
 function abrirMenu(){document.getElementById('menu').classList.add('aberto');}
 function fecharMenu(){document.getElementById('menu').classList.remove('aberto');}
 function irInicio(){fecharMenu();document.getElementById('telaCheckout').style.display='none';document.getElementById('tela2').style.display='none';document.getElementById('tela1').style.display='block';window.scrollTo(0,0);}
@@ -253,16 +290,22 @@ window.scrollTo(0,0);
 }
 function salvarCompra(){
 let compras=JSON.parse(localStorage.getItem('farias_compras')||'[]');
-compras.push({nome:document.getElementById('nome').value, zap:document.getElementById('zap').value, numeros:sel, total:(sel.length*0.05).toFixed(2), data:new Date().toLocaleString()});
+compras.push({nome:document.getElementById('nome').value, zap:soNumeros(document.getElementById('zap').value), numeros:sel, total:(sel.length*0.05).toFixed(2), data:new Date().toLocaleString()});
 localStorage.setItem('farias_compras',JSON.stringify(compras));
 }
 function concluir(){
 if(!document.getElementById('nome').value) return alert('Digite seu nome');
+if(!soNumeros(document.getElementById('zap').value)) return alert('Digite seu WhatsApp');
 if(!document.getElementById('termos').checked) return alert('Aceite os termos');
 salvarCompra();
+let total=sel.length*0.05;
+pixAtual=gerarPix(total);
 document.getElementById('telaCheckout').style.display='none';
 document.getElementById('tela2').style.display='block';
-document.getElementById('resumoPag').innerHTML='<b>'+sel.length+' números - Total: R$ '+(sel.length*0.05).toFixed(2).replace('.',',')+'</b>';
+document.getElementById('valorPagar').innerText='R$ '+total.toFixed(2).replace('.',',');
+document.getElementById('chavePix').value=pixAtual;
+document.getElementById('qrImg').src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(pixAtual);
+document.getElementById('resumoPag').innerHTML='<b>'+sel.length+' números - Total: R$ '+total.toFixed(2).replace('.',',')+'</b>';
 document.getElementById('meusAqui').innerHTML='<p><b>Seus números:</b></p>'+sel.map(n=>'<span class="num">'+String(n).padStart(5,'0')+'</span>').join('');
 let seg=599; clearInterval(timerId);
 timerId=setInterval(()=>{
@@ -275,32 +318,39 @@ seg--;
 window.scrollTo(0,0);
 }
 function verMeus(){
+document.getElementById('listaMeus').innerHTML='';
+document.getElementById('modalMeus').style.display='block';
+}
+function buscarMeus(){
+let busca=soNumeros(document.getElementById('buscaZap').value);
+if(busca.length<10) return alert('Digite seu WhatsApp completo, ex: 79 99653-1977');
 let compras=JSON.parse(localStorage.getItem('farias_compras')||'[]');
+let minhas=compras.filter(c=>soNumeros(c.zap).slice(-11)==busca.slice(-11) || soNumeros(c.zap)==busca);
 let html='';
-if(compras.length==0){html='<p>Você ainda não comprou nenhum número neste celular.</p><p>Depois que você reservar, seus números vão aparecer aqui.</p>';}
-else{
-compras.forEach((c,i)=>{
+if(minhas.length==0){
+html='<p style="color:red"><b>Nenhum título encontrado para esse número.</b></p><p>Verifique se você digitou o mesmo número que usou na compra.<br>Ex: Se comprou com 79 99653-1977, digite igual.</p>';
+}else{
+html='<p style="color:green"><b>✅ Achei '+minhas.length+' compra(s) para esse número!</b></p>';
+minhas.forEach((c,i)=>{
 html+='<hr><p><b>Compra '+(i+1)+' - '+c.data+'</b><br>'+c.nome+' - R$ '+c.total+'</p>';
 html+=c.numeros.map(n=>'<span class="num">'+String(n).padStart(5,'0')+'</span>').join('');
 });
 }
 document.getElementById('listaMeus').innerHTML=html;
-document.getElementById('modalMeus').style.display='block';
 }
 function fecharMeus(){document.getElementById('modalMeus').style.display='none';}
 function copiar(){
-var chave='62b9f2cb-213a-45c4-80f4-3a9563772ffc';
 var campo=document.getElementById('chavePix');
 if(campo){campo.select();campo.setSelectionRange(0,9999);}
 var ta=document.createElement('textarea');
-ta.value=chave;
+ta.value=pixAtual;
 ta.style.position='fixed';ta.style.opacity='0';
 document.body.appendChild(ta);
 ta.select();
-try{document.execCommand('copy');alert('Código PIX copiado! Agora cola no app do banco.');}
-catch(e){alert('Aperta e segura na chave e clica em Copiar.');}
+try{document.execCommand('copy');alert('PIX copiado! O valor já vem certo, só colar e confirmar.');}
+catch(e){alert('Aperta e segura no código e clica em Copiar.');}
 document.body.removeChild(ta);
-if(navigator.clipboard){navigator.clipboard.writeText(chave).catch(function(){});}
+if(navigator.clipboard){navigator.clipboard.writeText(pixAtual).catch(function(){});}
 }
 function mostraQR(){let q=document.getElementById('qr');q.style.display=q.style.display=='none'?'block':'none';}
 function whats(){
